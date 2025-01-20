@@ -1,46 +1,60 @@
 package tasks;
 
+import javafx.scene.paint.Color;
+
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Manager {
-    private ArrayList<Category> categories = new ArrayList<>();
+    private CategoryController cc = new CategoryController();
     private TaskController tc = new TaskController();
-    private Map<Integer, User> users = new HashMap<>();
+    private UserController uc = new UserController();
 
     public Manager() {}
 
-    public void addCategory(Category category) {
-        categories.add(category);
+    public void addCategory(String name, Color color) {
+        cc.addCategory(name, color);
     }
 
-    public void changeCategory(Task task, Category category) {
-        tc.changeCategory(task.getId(), category);
+    public void changeCategory(int taskId, int categoryId) {
+        tc.changeCategory(taskId, categoryId);
     }
 
-    public void removeCategory(Category category) {
-        categories.remove(category);
+    public void removeCategory(int id) {
+        cc.removeCategory(id);
     }
 
-    public void addTask(Task task) {
-        tc.addTask(task);
+    public void getCategory(int id) {
+        cc.getCategory(id);
+    }
+
+    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int categoryId, User author) {
+        tc.addTask(title, description, deadline, createDate, status, categoryId, author);
     }
 
     public void removeTask(int id) {
         tc.removeTask(id);
     }
 
-   public void createUser(User user) {
-        users.put(user.getId(), user);
+   public void addUser(String name, String email) {
+        uc.addUser(name, email);
    }
 
    public void removeUser(int id) {
-        users.remove(id);
+        uc.removeUser(id);
    }
 
    public void assignTask(Task task, User user) {
         user.assignTask(task);
-        //haha
+   }
+
+   public User getUser(int id) {
+        return uc.getUser(id);
+   }
+
+   public Task getTask(int id) {
+        return tc.getTask(id);
    }
 }

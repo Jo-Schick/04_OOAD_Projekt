@@ -6,11 +6,12 @@ import java.util.Map;
 
 public class TaskController {
     private final Map<Integer, Task> tasks = new HashMap<Integer, Task>();
+    private int counter = 0;
 
     public TaskController() {}
 
-    public void addTask(Task task) {
-        tasks.put(task.getId(), task);
+    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int categoryId, User author) {
+        tasks.put(counter, new Task(counter, title, description, deadline, createDate, status, categoryId, author));
     }
 
     public void removeTask(int id){
@@ -25,11 +26,15 @@ public class TaskController {
         tasks.get(id).setDeadline(deadline);
     }
 
-    public void changeCategory(int id, Category category){
-        tasks.get(id).setCategory(category);
+    public void changeCategory(int taskId, int catId){
+        tasks.get(taskId).setCategoryID(catId);
     }
 
     public void changeDescription(int id, String description){
         tasks.get(id).setDescription(description);
+    }
+
+    public Task getTask(int id){
+        return tasks.get(id);
     }
 }
