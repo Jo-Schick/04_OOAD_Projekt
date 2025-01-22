@@ -3,6 +3,7 @@ package tasks;
 import javafx.scene.paint.Color;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 
 public class CategoryController {
@@ -22,6 +23,19 @@ public class CategoryController {
 
     public void getCategory(int id) {
         Category category = categories.get(id);
+    }
+
+    public HashSet<Integer> getTasksIDs(int categoryId) {
+        return categories.get(categoryId).getTasks();
+    }
+
+    public void addTask(int categoryId, int taskId) {
+       categories.get(categoryId).addTask(taskId);
+    }
+
+    public void changeCategory(int taskId, int newCategoryId, int oldCategoryId) {
+        categories.get(oldCategoryId).removeTask(taskId);
+        categories.get(newCategoryId).addTask(taskId);
     }
 
 }

@@ -2,10 +2,7 @@ package tasks;
 
 import javafx.scene.paint.Color;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Manager {
     private CategoryController cc = new CategoryController();
@@ -18,8 +15,8 @@ public class Manager {
         cc.addCategory(name, color);
     }
 
-    public void changeCategory(int taskId, int categoryId) {
-        tc.changeCategory(taskId, categoryId);
+    public void changeCategory(int taskId, int newCategoryId, int oldCategoryId) {
+        cc.changeCategory(taskId, newCategoryId, oldCategoryId);
     }
 
     public void removeCategory(int id) {
@@ -31,7 +28,8 @@ public class Manager {
     }
 
     public void addTask(String title, String description, Date deadline, Date createDate, Status status, int categoryId, User author) {
-        tc.addTask(title, description, deadline, createDate, status, categoryId, author);
+        int taskId = tc.addTask(title, description, deadline, createDate, status, author);
+        cc.addTask(taskId, categoryId);
     }
 
     public void removeTask(int id) {
@@ -56,5 +54,17 @@ public class Manager {
 
    public Task getTask(int id) {
         return tc.getTask(id);
+   }
+
+   public ArrayList<Task> getTasksByCategory(int categoryId) {
+       HashSet<Integer> tasksIDs = new HashSet<>();
+       tasksIDs = cc.getTasksIDs(categoryId);
+
+       ArrayList<Task> tasks = new ArrayList<>();
+       for(Integer taskID : tasksIDs) {
+           tasks.add(tc.getTask(taskID));
+       }
+
+       return tasks;
    }
 }

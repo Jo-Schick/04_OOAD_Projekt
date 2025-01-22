@@ -9,17 +9,15 @@ public class Task {
     private Date deadline;
     private Date createDate;
     private Status status;
-    private int categoryID;
     private User author;
 
-    public Task(int id, String title, String description, Date deadline, Date createDate, Status status, int categoryId, User author) {
+    public Task(int id, String title, String description, Date deadline, Date createDate, Status status, User author) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.deadline = deadline;
         this.createDate = createDate;
         this.status = status;
-        this.categoryID = categoryID;
         this.author = author;
     }
 
@@ -42,14 +40,6 @@ public class Task {
 
     public void setDeadline(Date deadline) {
         this.deadline = deadline;
-    }
-
-    public int getCategoryID() {
-        return categoryID;
-    }
-
-    public void setCategoryID(int categoryID) {
-        this.categoryID = categoryID;
     }
 
     public String getTitle() {

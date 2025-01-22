@@ -2,10 +2,13 @@ package tasks;
 
 import javafx.scene.paint.Color;
 
+import java.util.HashSet;
+
 public class Category {
     private int id;
     private String name;
     private Color color;     // TODO show color in frontend Task
+    private HashSet<Integer> tasks = new HashSet<>();
 
     public Category(int id, String name, Color color) {
         this.id = id;
@@ -31,5 +34,17 @@ public class Category {
 
     public int getId() {
         return id;
+    }
+
+    public void addTask(int id) {
+        tasks.add(id);
+    }
+
+    public void removeTask(int id) {
+        tasks.remove(id);
+    }
+
+    public HashSet<Integer> getTasks() {
+        return tasks;
     }
 }

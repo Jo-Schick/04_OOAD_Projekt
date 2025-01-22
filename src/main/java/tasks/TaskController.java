@@ -10,8 +10,10 @@ public class TaskController {
 
     public TaskController() {}
 
-    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int categoryId, User author) {
-        tasks.put(counter, new Task(counter, title, description, deadline, createDate, status, categoryId, author));
+    public int addTask(String title, String description, Date deadline, Date createDate, Status status, User author) {
+        counter++;
+        tasks.put(counter, new Task(counter, title, description, deadline, createDate, status, author));
+        return counter;
     }
 
     public void removeTask(int id){
@@ -24,10 +26,6 @@ public class TaskController {
 
     public void changeDeadline(int id, Date deadline){
         tasks.get(id).setDeadline(deadline);
-    }
-
-    public void changeCategory(int taskId, int catId){
-        tasks.get(taskId).setCategoryID(catId);
     }
 
     public void changeDescription(int id, String description){
