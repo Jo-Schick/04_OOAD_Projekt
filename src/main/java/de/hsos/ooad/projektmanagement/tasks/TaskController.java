@@ -1,4 +1,4 @@
-package tasks;
+package de.hsos.ooad.projektmanagement.tasks;
 
 import java.util.Date;
 import java.util.HashMap;
@@ -34,5 +34,9 @@ public class TaskController {
 
     public Task getTask(int id){
         return tasks.get(id);
+    }
+
+    public Map<Integer, Task> getTasks() {
+        return tasks;
     }
 }

@@ -1,4 +1,4 @@
-package tasks;
+package de.hsos.ooad.projektmanagement.tasks;
 
 import java.util.HashMap;
 import java.util.Map;

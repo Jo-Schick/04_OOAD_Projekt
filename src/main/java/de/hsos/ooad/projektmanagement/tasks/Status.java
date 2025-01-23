@@ -1,0 +1,8 @@
+package de.hsos.ooad.projektmanagement.tasks;
+
+public enum Status {
+    NOT_ASSIGNED,
+    TO_DO,
+    WORK_IN_PROGRESS,
+    DONE
+}

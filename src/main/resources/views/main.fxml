@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+      stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="de.hsos.ooad.projektmanagement.ViewController">
+    <VBox styleClass="sidebar">
+        <opaqueInsets>
+            <Insets/>
+        </opaqueInsets>
+        <HBox.margin>
+            <Insets/>
+        </HBox.margin>
+        <Label id="sidebar-headline" text="Projekte">
+            <opaqueInsets>
+                <Insets/>
+            </opaqueInsets>
+        </Label>
+        <VBox styleClass="project-list">
+            <Label styleClass="active-project" text="Projekt 1">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </Label>
+            <Label text="Projekt 2">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </Label>
+        </VBox>
+    </VBox>
+    <VBox HBox.hgrow="ALWAYS">
+        <HBox styleClass="header">
+            <TextField id="searchbar" focusTraversable="false" promptText="Search" HBox.hgrow="ALWAYS">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </TextField>
+            <MenuButton mnemonicParsing="false" text="User">
+                <items>
+                    <MenuItem mnemonicParsing="false" text="Change user"/>
+                    <MenuItem mnemonicParsing="false" text="Log out"/>
+                </items>
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </MenuButton>
+        </HBox>
+        <VBox styleClass="content">
+            <Label styleClass="project-name" text="Projekt 1"/>
+            <HBox styleClass="project-infos">
+                <GridPane hgap="20.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints/>
+                        <ColumnConstraints/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                    </rowConstraints>
+                    <styleClass>
+                        <String fx:value="field"/>
+                        <String fx:value="project-info"/>
+                    </styleClass>
+                    <Label styleClass="project-info-label" text="Hinzugefügt:" GridPane.columnIndex="0"
+                           GridPane.rowIndex="0"/>
+                    <Label fx:id="dateAdded" text="21.01.2025" GridPane.columnIndex="1"
+                           GridPane.rowIndex="0"/>
+                    <Label styleClass="project-info-label" text="Deadline:" GridPane.columnIndex="0"
+                           GridPane.rowIndex="1"/>
+                    <Label fx:id="deadline" text="02.02.2025" GridPane.columnIndex="1"
+                           GridPane.rowIndex="1"/>
+                    <Label styleClass="project-info-label" text="Mitarbeiter:" GridPane.columnIndex="0"
+                           GridPane.rowIndex="2"/>
+                    <Label fx:id="workers" text="Lia, Jonas, Leon" GridPane.columnIndex="1"
+                           GridPane.rowIndex="2"/>
+                </GridPane>
+                <VBox HBox.hgrow="ALWAYS">
+                    <styleClass>
+                        <String fx:value="field"/>
+                        <String fx:value="project-description"/>
+                    </styleClass>
+                    <Label styleClass="project-description-label" text="Beschreibung des Projekts"/>
+                </VBox>
+                <GridPane hgap="20.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints/>
+                        <ColumnConstraints/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                    </rowConstraints>
+                    <styleClass>
+                        <String fx:value="field"/>
+                        <String fx:value="task-summary"/>
+                    </styleClass>
+                    <Label styleClass="project-summary-label" text="All tasks:" GridPane.columnIndex="0"
+                           GridPane.rowIndex="0"/>
+                    <Label fx:id="taskCount" text="5" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label styleClass="project-summary-label" text="In Progress:"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="inProgressCount" text="2" GridPane.columnIndex="1"
+                           GridPane.rowIndex="1"/>
+                    <Label styleClass="project-summary-label" text="Done:" GridPane.columnIndex="0"
+                           GridPane.rowIndex="2"/>
+                    <Label fx:id="doneCount" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+            </HBox>
+            <HBox styleClass="task-lists">
+                <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
+                    <HBox>
+                        <Label styleClass="to-do-label" text="To Do"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label styleClass="btn-add" text="+">
+                            <cursor>
+                                <Cursor fx:constant="HAND"/>
+                            </cursor>
+                        </Label>
+                    </HBox>
+                    <VBox id="to-do-list" styleClass="task-list">
+                        <VBox styleClass="task">
+                            <cursor>
+                                <Cursor fx:constant="OPEN_HAND"/>
+                            </cursor>
+                            <HBox>
+                                <Label styleClass="task-title" text="Mach fertig"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="prio-medium" text="Medium">
+                                    <cursor>
+                                        <Cursor fx:constant="HAND"/>
+                                    </cursor>
+                                </Label>
+                            </HBox>
+                            <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+                                <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                </rowConstraints>
+                                <Label styleClass="task-participant-label"
+                                       text="Participant:" GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+                                <Label styleClass="task-participant" text="Lia"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label styleClass="task-added-label" text="Date added:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <Label styleClass="task-added" text="02.02.2025"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            </GridPane>
+                        </VBox>
+                        <VBox styleClass="task">
+                            <cursor>
+                                <Cursor fx:constant="OPEN_HAND"/>
+                            </cursor>
+                            <HBox>
+                                <Label styleClass="task-title" text="Neue Aufgabe"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="prio-low" text="Low">
+                                    <cursor>
+                                        <Cursor fx:constant="HAND"/>
+                                    </cursor>
+                                </Label>
+                            </HBox>
+                            <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+                                <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                </rowConstraints>
+                                <Label styleClass="task-participant-label"
+                                       text="Participant:" GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+                                <Label styleClass="task-participant" text="Jonas"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label styleClass="task-added-label" text="Date added:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <Label styleClass="task-added" text="01.02.2025"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            </GridPane>
+                        </VBox>
+                        <VBox styleClass="task">
+                            <cursor>
+                                <Cursor fx:constant="OPEN_HAND"/>
+                            </cursor>
+                            <HBox>
+                                <Label styleClass="task-title" text="Noch eine"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="prio-high" text="High">
+                                    <cursor>
+                                        <Cursor fx:constant="HAND"/>
+                                    </cursor>
+                                </Label>
+                            </HBox>
+                            <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+                                <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                </rowConstraints>
+                                <Label styleClass="task-participant-label"
+                                       text="Participant:" GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+                                <Label styleClass="task-participant" text="Leon"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label styleClass="task-added-label" text="Date added:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <Label styleClass="task-added" text="01.02.2025"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+                </VBox>
+                <VBox id="in-progress-list" prefHeight="600.0" prefWidth="300.0" styleClass="field">
+                    <Label styleClass="in-progress-label" text="In progress"/>
+                    <VBox id="in-progress-list" styleClass="task-list">
+                        <VBox styleClass="task">
+                            <cursor>
+                                <Cursor fx:constant="OPEN_HAND"/>
+                            </cursor>
+                            <HBox>
+                                <Label styleClass="task-title" text="Mach fertig"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="prio-medium" text="Medium">
+                                    <cursor>
+                                        <Cursor fx:constant="HAND"/>
+                                    </cursor>
+                                </Label>
+                            </HBox>
+                            <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+                                <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                </rowConstraints>
+                                <Label styleClass="task-participant-label"
+                                       text="Participant:" GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+                                <Label styleClass="task-participant" text="Lia"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label styleClass="task-added-label" text="Date added:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <Label styleClass="task-added" text="02.02.2025"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            </GridPane>
+                        </VBox>
+                        <VBox styleClass="task">
+                            <cursor>
+                                <Cursor fx:constant="OPEN_HAND"/>
+                            </cursor>
+                            <HBox>
+                                <Label styleClass="task-title" text="Neue Aufgabe"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="prio-low" text="Low">
+                                    <cursor>
+                                        <Cursor fx:constant="HAND"/>
+                                    </cursor>
+                                </Label>
+                            </HBox>
+                            <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+                                <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                </rowConstraints>
+                                <Label styleClass="task-participant-label"
+                                       text="Participant:" GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+                                <Label styleClass="task-participant" text="Jonas"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label styleClass="task-added-label" text="Date added:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <Label styleClass="task-added" text="01.02.2025"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+                </VBox>
+                <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
+                    <Label styleClass="done-label" text="Done"/>
+                    <VBox id="done-list" styleClass="task-list"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+</HBox>

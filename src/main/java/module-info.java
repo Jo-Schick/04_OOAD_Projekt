@@ -1,10 +1,9 @@
-module org.example.projektmanagement {
+module de.hsos.ooad.projektmanagement {
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.desktop;
-    requires jdk.jfr;
 
 
-    opens org.example.projektmanagement to javafx.fxml;
-    exports org.example.projektmanagement;
+    opens views to javafx.fxml;
+    opens styles to javafx.fxml;
+    exports de.hsos.ooad.projektmanagement;
 }

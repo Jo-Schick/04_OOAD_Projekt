@@ -1,4 +1,4 @@
-package tasks;
+package de.hsos.ooad.projektmanagement.tasks;
 
 import javafx.scene.paint.Color;
 
@@ -7,7 +7,7 @@ import java.util.HashSet;
 public class Category {
     private int id;
     private String name;
-    private Color color;     // TODO show color in frontend Task
+    private Color color;     // TO_DO show color in frontend Task
     private HashSet<Integer> tasks = new HashSet<>();
 
     public Category(int id, String name, Color color) {

@@ -1,0 +1,169 @@
+/* Allgemeine Einstellungen */
+
+* {
+    -sidebar: #F8F7FB;
+    -field: #F6F6F6;
+    -task: #E0E4EB;
+
+    -btn-add: #68CB65;
+
+    -prio-low: #67CA66;
+    -prio-medium: #FF9634;
+    -prio-high: #E74443;
+}
+
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: #FFFFFF;
+}
+
+
+
+/*----- SIDEBAR -----*/
+
+.sidebar {
+    -fx-background-color: -sidebar;
+    -fx-padding: 50;
+    -fx-spacing: 25;
+}
+
+#sidebar-headline {
+    -fx-font-size: 20;
+    -fx-font-weight: 700;
+}
+
+.project-list {
+    -fx-spacing: 10;
+}
+
+.project-list > * {
+    -fx-padding: 5;
+    -fx-background-radius: 5;
+}
+
+.project-list > *:hover {
+    -fx-background-color: #999999;
+}
+
+.active-project {
+    -fx-font-weight: 700;
+}
+
+
+
+/*----- HEADER -----*/
+
+.header {
+    -fx-padding: 20;
+}
+
+#searchbar {
+    -fx-background-radius: 15;
+}
+
+
+
+/*----- CONTENT -----*/
+
+.content {
+    -fx-padding: 30;
+    -fx-spacing: 30;
+}
+
+.project-name {
+    -fx-font-size: 20;
+    -fx-font-weight: 700;
+}
+
+.field {
+    -fx-background-color: -field;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-spacing: 20;
+}
+
+.project-infos{
+    -fx-spacing: 20;
+}
+
+.project-info {
+    -fx-spacing: 20;
+}
+
+.project-info-label, .project-summary-label, .project-description-label {
+    -fx-font-weight: 700;
+}
+
+.to-do-label, .in-progress-label, .done-label {
+    -fx-font-weight: 700;
+}
+
+.task-lists {
+    -fx-spacing: 20;
+}
+
+.task-list {
+    -fx-spacing: 10;
+}
+
+.task {
+    -fx-background-color: -task;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-spacing: 10;
+}
+
+.task-title {
+    -fx-font-weight: 700;
+}
+
+.task-infos {
+    -fx-spacing: 5;
+}
+
+.task-participant-label, .task-added-label {
+    -fx-font-weight: 700;
+    -fx-font-size: 12;
+    -fx-text-fill: #666666;
+}
+
+.task-participant, .task-added {
+    -fx-font-size: 12;
+}
+
+.prio-low {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10;
+    -fx-font-weight: 700;
+    -fx-padding: 3;
+    -fx-background-color: -prio-low;
+    -fx-background-radius: 10;
+}
+
+.prio-medium {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10;
+    -fx-font-weight: 700;
+    -fx-padding: 3;
+    -fx-background-color: -prio-medium;
+    -fx-background-radius: 10;
+}
+
+.prio-high {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10;
+    -fx-font-weight: 700;
+    -fx-padding: 3;
+    -fx-background-color: -prio-high;
+    -fx-background-radius: 10;
+}
+
+.btn-add {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10;
+    -fx-font-weight: 800;
+    -fx-padding: 5;
+    -fx-background-color: -btn-add;
+    -fx-background-radius: 1;
+}
