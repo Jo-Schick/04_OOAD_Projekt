@@ -11,7 +11,7 @@ import java.util.Date;
 
 public class Application extends javafx.application.Application {
 
-    private final Manager manager = new Manager();
+    private final Manager manager = Manager.getInstance();
 
     @Override
     public void start(Stage primaryStage) throws Exception {
@@ -33,6 +33,7 @@ public class Application extends javafx.application.Application {
         manager.addUser("Jonas", "jonas.schick@hs-osnabrueck.de");
 
         manager.addProject("Projekt 1", "", new Date(2025, 10, 5), new Date(2025, 1, 25), new Color(1, 1, 1, 1));
+        manager.addProject("Projekt 2", "", new Date(2025, 10, 5), new Date(2025, 1, 25), new Color(1, 1, 1, 1));
 
         manager.addTask("Mach fertig", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));
         manager.addTask("Neue Aufgabe", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));

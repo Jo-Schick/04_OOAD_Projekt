@@ -10,7 +10,7 @@
 <VBox styleClass="content" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="de.hsos.ooad.projektmanagement.ContentViewController">
-    <Label styleClass="project-name" text="Projekt 1"/>
+    <Label styleClass="project-name" fx:id="projectName" text="Projekt 1"/>
     <HBox styleClass="project-infos">
         <GridPane hgap="20.0" vgap="10.0">
             <columnConstraints>

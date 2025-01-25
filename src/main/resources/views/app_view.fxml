@@ -47,6 +47,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.AnchorPane?>
 <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
       stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="de.hsos.ooad.projektmanagement.AppViewController">
@@ -67,16 +68,6 @@
             </Label>
         </HBox>
         <VBox styleClass="project-list" fx:id="projectList">
-            <Label styleClass="active-project" text="Projekt 1">
-                <cursor>
-                    <Cursor fx:constant="HAND"/>
-                </cursor>
-            </Label>
-            <Label text="Projekt 2">
-                <cursor>
-                    <Cursor fx:constant="HAND"/>
-                </cursor>
-            </Label>
         </VBox>
     </VBox>
     <VBox HBox.hgrow="ALWAYS">
@@ -96,6 +87,7 @@
                 </cursor>
             </MenuButton>
         </HBox>
-        <fx:include source="content_view.fxml" />
+        <AnchorPane fx:id="contentPane"/>
+<!--        <fx:include source="content_view.fxml" />-->
     </VBox>
 </HBox>

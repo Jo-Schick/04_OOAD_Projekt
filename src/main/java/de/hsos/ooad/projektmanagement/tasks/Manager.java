@@ -32,8 +32,12 @@ public class Manager {
         pc.removeProject(id);
     }
 
-    public void getProject(int id) {
-        pc.getProject(id);
+    public void setProject(int id) {
+        pc.setProject(id);
+    }
+
+    public Project getProject(int id) {
+        return pc.getProject(id);
     }
 
     public Map<Integer, String> getAllProjects() {

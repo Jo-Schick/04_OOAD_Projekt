@@ -6,6 +6,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 
 public class TaskViewController {
+    //TODO Drag and Drop
     private Task task;
 
     @FXML

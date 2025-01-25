@@ -22,8 +22,12 @@ public class ProjectController {
         projects.remove(id);
     }
 
-    public void getProject(int id) {
+    public void setProject(int id) {
         Project project = projects.get(id);
+    }
+
+    public Project getProject(int id) {
+        return projects.get(id);
     }
 
     public HashSet<Integer> getTasksIDs(int projectId) {
