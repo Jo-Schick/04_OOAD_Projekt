@@ -40,4 +40,12 @@ public class ProjectController {
         projects.get(newProjectId).addTask(taskId);
     }
 
+    public Map<Integer, String> getAllProjects() {
+        Map<Integer, String> map = new HashMap<>();
+        for (Project project : projects.values()) {
+            map.put(project.getId(), project.getName());
+        }
+        return map;
+    }
+
 }

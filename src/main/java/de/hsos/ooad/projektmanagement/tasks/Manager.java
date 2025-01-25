@@ -7,7 +7,7 @@ import java.util.*;
 
 public class Manager {
     private static Manager instance;
-    private ProjectController cc = new ProjectController();
+    private ProjectController pc = new ProjectController();
     private TaskController tc = new TaskController();
     private UserController uc = new UserController();
 
@@ -21,24 +21,28 @@ public class Manager {
     }
 
     public void addProject(String name, String description, Date deadline, Date createDate, Color color) {
-        cc.addProject(name, description, deadline, createDate, color);
+        pc.addProject(name, description, deadline, createDate, color);
     }
 
     public void changeProject(int taskId, int newProjectId, int oldProjectId) {
-        cc.changeProject(taskId, newProjectId, oldProjectId);
+        pc.changeProject(taskId, newProjectId, oldProjectId);
     }
 
     public void removeProject(int id) {
-        cc.removeProject(id);
+        pc.removeProject(id);
     }
 
     public void getProject(int id) {
-        cc.getProject(id);
+        pc.getProject(id);
+    }
+
+    public Map<Integer, String> getAllProjects() {
+        return pc.getAllProjects();
     }
 
     public void addTask(String title, String description, Date deadline, Date createDate, Status status, int projectId, User author) {
         int taskId = tc.addTask(title, description, deadline, createDate, status, author);
-        cc.addTask(projectId, taskId);
+        pc.addTask(projectId, taskId);
     }
 
     public void removeTask(int id) {
@@ -67,7 +71,7 @@ public class Manager {
 
    public ArrayList<Task> getTasksByProject(int projectId) {
        HashSet<Integer> tasksIDs = new HashSet<>();
-       tasksIDs = cc.getTasksIDs(projectId);
+       tasksIDs = pc.getTasksIDs(projectId);
 
        ArrayList<Task> tasks = new ArrayList<>();
        for(Integer taskID : tasksIDs) {
