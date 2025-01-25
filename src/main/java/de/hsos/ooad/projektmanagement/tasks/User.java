@@ -7,7 +7,8 @@ public class User {
     private int id;
     private String name;
     private String email;
-    private final Map<Integer, Task> assigned = new HashMap<Integer, Task>();
+    private final Map<Integer, Task> assignedTasks = new HashMap<Integer, Task>();
+    private final Map<Integer, Project> assignedProjects = new HashMap<Integer, Project>();
 
     public User(int id, String name, String email) {
         this.id = id;
@@ -16,11 +17,19 @@ public class User {
     }
 
     public void assignTask(Task task) {
-        assigned.put(task.getId(), task);
+        assignedTasks.put(task.getId(), task);
     }
 
     public void unassignTask(Task task) {
-        assigned.remove(task.getId());
+        assignedTasks.remove(task.getId());
+    }
+
+    public void assignProject(Project project) {
+        assignedProjects.put(project.getId(), project);
+    }
+
+    public void unassignProject(Project project) {
+        assignedProjects.remove(project.getId());
     }
 
     public int getId() {

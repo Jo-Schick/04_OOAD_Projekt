@@ -1,14 +1,23 @@
 package de.hsos.ooad.projektmanagement;
 
+import de.hsos.ooad.projektmanagement.tasks.*;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
+import java.util.Date;
+
 public class Application extends javafx.application.Application {
+
+    private final Manager manager = new Manager();
+
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/main.fxml"));
+        initializeDummyData();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/app_view.fxml"));
         Parent root = loader.load();
 
         Scene scene = new Scene(root);
@@ -17,8 +26,29 @@ public class Application extends javafx.application.Application {
         primaryStage.show();
     }
 
+    public void initializeDummyData() {
+        manager.addUser("Marvin", "marvin.runge@hs-osnabrueck.de");
+        manager.addUser("Leon", "leon.vetterick@hs-osnabrueck.de");
+        manager.addUser("Lia", "lia.siegbert@hs-osnabrueck.de");
+        manager.addUser("Jonas", "jonas.schick@hs-osnabrueck.de");
+
+        manager.addProject("Projekt 1", "", new Date(2025, 10, 5), new Date(2025, 1, 25), new Color(1, 1, 1, 1));
+
+        manager.addTask("Mach fertig", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));
+        manager.addTask("Neue Aufgabe", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));
+        manager.addTask("Noch eine", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));
+        manager.addTask("Mach fertig", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));
+        manager.addTask("Neue Aufgabe", "Test", new Date(2025, 10, 5), new Date(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0));
+
+        manager.assignTask(manager.getTask(1), manager.getUser(2));
+        manager.assignTask(manager.getTask(2), manager.getUser(3));
+        manager.assignTask(manager.getTask(3), manager.getUser(1));
+        manager.assignTask(manager.getTask(4), manager.getUser(2));
+        manager.assignTask(manager.getTask(5), manager.getUser(3));
+    }
+
     public static void main(String[] args) {
-        // TODO Dummy Data anlegen
         launch(args);
     }
+
 }

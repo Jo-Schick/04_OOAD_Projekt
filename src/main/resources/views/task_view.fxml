@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="de.hsos.ooad.projektmanagement.TaskViewController" styleClass="task">
+    <cursor>
+        <Cursor fx:constant="OPEN_HAND"/>
+    </cursor>
+    <HBox>
+        <Label fx:id="taskTitle" styleClass="task-title" text="Mach fertig"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="taskPrio" styleClass="prio-medium" text="Medium">
+            <cursor>
+                <Cursor fx:constant="HAND"/>
+            </cursor>
+        </Label>
+    </HBox>
+    <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+        <columnConstraints>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints/>
+            <RowConstraints/>
+        </rowConstraints>
+        <Label styleClass="task-participant-label"
+               text="Participant:" GridPane.columnIndex="0"
+               GridPane.rowIndex="0"/>
+        <Label fx:id="taskParticipant" styleClass="task-participant" text="Lia"
+               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="task-added-label" text="Date added:"
+               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="taskDateAdded" styleClass="task-added" text="02.02.2025"
+               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+</VBox>

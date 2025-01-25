@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox styleClass="content" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="de.hsos.ooad.projektmanagement.ContentViewController">
+    <Label styleClass="project-name" text="Projekt 1"/>
+    <HBox styleClass="project-infos">
+        <GridPane hgap="20.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints/>
+                <ColumnConstraints/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+            <styleClass>
+                <String fx:value="field"/>
+                <String fx:value="project-info"/>
+            </styleClass>
+            <Label styleClass="project-info-label" text="Hinzugefügt:" GridPane.columnIndex="0"
+                   GridPane.rowIndex="0"/>
+            <Label fx:id="dateAdded" text="21.01.2025" GridPane.columnIndex="1"
+                   GridPane.rowIndex="0"/>
+            <Label styleClass="project-info-label" text="Deadline:" GridPane.columnIndex="0"
+                   GridPane.rowIndex="1"/>
+            <Label fx:id="deadline" text="02.02.2025" GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+            <Label styleClass="project-info-label" text="Mitarbeiter:" GridPane.columnIndex="0"
+                   GridPane.rowIndex="2"/>
+            <Label fx:id="workers" text="Lia, Jonas, Leon" GridPane.columnIndex="1"
+                   GridPane.rowIndex="2"/>
+        </GridPane>
+        <VBox HBox.hgrow="ALWAYS">
+            <styleClass>
+                <String fx:value="field"/>
+                <String fx:value="project-description"/>
+            </styleClass>
+            <Label styleClass="project-description-label" text="Beschreibung des Projekts"/>
+        </VBox>
+        <GridPane hgap="20.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints/>
+                <ColumnConstraints/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints/>
+                <RowConstraints/>
+                <RowConstraints/>
+            </rowConstraints>
+            <styleClass>
+                <String fx:value="field"/>
+                <String fx:value="task-summary"/>
+            </styleClass>
+            <Label styleClass="project-summary-label" text="All tasks:" GridPane.columnIndex="0"
+                   GridPane.rowIndex="0"/>
+            <Label fx:id="taskCount" text="5" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label styleClass="project-summary-label" text="In Progress:"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Label fx:id="inProgressCount" text="2" GridPane.columnIndex="1"
+                   GridPane.rowIndex="1"/>
+            <Label styleClass="project-summary-label" text="Done:" GridPane.columnIndex="0"
+                   GridPane.rowIndex="2"/>
+            <Label fx:id="doneCount" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        </GridPane>
+    </HBox>
+    <HBox styleClass="task-lists">
+        <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
+            <HBox>
+                <Label styleClass="to-do-label" text="To Do"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="btn-add" text="+">
+                    <cursor>
+                        <Cursor fx:constant="HAND"/>
+                    </cursor>
+                </Label>
+            </HBox>
+            <VBox id="to-do-list" styleClass="task-list">
+                <fx:include source="task_view.fxml"/>
+            </VBox>
+        </VBox>
+        <VBox id="in-progress-list" prefHeight="600.0" prefWidth="300.0" styleClass="field">
+            <Label styleClass="in-progress-label" text="In progress"/>
+            <VBox id="in-progress-list" styleClass="task-list">
+                <fx:include source="task_view.fxml"/>
+            </VBox>
+        </VBox>
+        <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
+            <Label styleClass="done-label" text="Done"/>
+            <VBox id="done-list" styleClass="task-list"/>
+        </VBox>
+    </HBox>
+</VBox>

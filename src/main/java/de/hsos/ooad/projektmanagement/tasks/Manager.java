@@ -2,34 +2,43 @@ package de.hsos.ooad.projektmanagement.tasks;
 
 import javafx.scene.paint.Color;
 
+import java.lang.reflect.Array;
 import java.util.*;
 
 public class Manager {
-    private CategoryController cc = new CategoryController();
+    private static Manager instance;
+    private ProjectController cc = new ProjectController();
     private TaskController tc = new TaskController();
     private UserController uc = new UserController();
 
     public Manager() {}
 
-    public void addCategory(String name, Color color) {
-        cc.addCategory(name, color);
+    public static Manager getInstance() {
+        if (instance == null) {
+            instance = new Manager();
+        }
+        return instance;
     }
 
-    public void changeCategory(int taskId, int newCategoryId, int oldCategoryId) {
-        cc.changeCategory(taskId, newCategoryId, oldCategoryId);
+    public void addProject(String name, String description, Date deadline, Date createDate, Color color) {
+        cc.addProject(name, description, deadline, createDate, color);
     }
 
-    public void removeCategory(int id) {
-        cc.removeCategory(id);
+    public void changeProject(int taskId, int newProjectId, int oldProjectId) {
+        cc.changeProject(taskId, newProjectId, oldProjectId);
     }
 
-    public void getCategory(int id) {
-        cc.getCategory(id);
+    public void removeProject(int id) {
+        cc.removeProject(id);
     }
 
-    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int categoryId, User author) {
+    public void getProject(int id) {
+        cc.getProject(id);
+    }
+
+    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int projectId, User author) {
         int taskId = tc.addTask(title, description, deadline, createDate, status, author);
-        cc.addTask(taskId, categoryId);
+        cc.addTask(projectId, taskId);
     }
 
     public void removeTask(int id) {
@@ -56,9 +65,9 @@ public class Manager {
         return tc.getTask(id);
    }
 
-   public ArrayList<Task> getTasksByCategory(int categoryId) {
+   public ArrayList<Task> getTasksByProject(int projectId) {
        HashSet<Integer> tasksIDs = new HashSet<>();
-       tasksIDs = cc.getTasksIDs(categoryId);
+       tasksIDs = cc.getTasksIDs(projectId);
 
        ArrayList<Task> tasks = new ArrayList<>();
        for(Integer taskID : tasksIDs) {
