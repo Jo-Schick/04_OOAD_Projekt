@@ -32,62 +32,71 @@
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 
-<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
-
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.AnchorPane?>
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-      stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="de.hsos.ooad.projektmanagement.AppViewController">
-    <VBox styleClass="sidebar" prefWidth="250">
-        <opaqueInsets>
-            <Insets/>
-        </opaqueInsets>
-        <HBox.margin>
-            <Insets/>
-        </HBox.margin>
-        <HBox>
-            <Label id="sidebar-headline" text="Projekte"/>
-            <Region HBox.hgrow="ALWAYS" />
-            <Label styleClass="btn-add" text="+">
-                <cursor>
-                    <Cursor fx:constant="HAND"/>
-                </cursor>
-            </Label>
-        </HBox>
-        <VBox styleClass="project-list" fx:id="projectList">
+
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.layout.GridPane?>
+<StackPane stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="de.hsos.ooad.projektmanagement.AppViewController">
+    <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity">
+        <VBox styleClass="sidebar" prefWidth="250">
+            <opaqueInsets>
+                <Insets/>
+            </opaqueInsets>
+            <HBox.margin>
+                <Insets/>
+            </HBox.margin>
+            <HBox>
+                <Label id="sidebar-headline" text="Projekte"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button styleClass="btn-add" text="+" onAction="#showOverlay">
+                    <cursor>
+                        <Cursor fx:constant="HAND"/>
+                    </cursor>
+                </Button>
+            </HBox>
+            <VBox styleClass="project-list" fx:id="projectList">
+            </VBox>
         </VBox>
+        <VBox HBox.hgrow="ALWAYS">
+            <HBox styleClass="header">
+                <TextField id="searchbar" focusTraversable="false" promptText="Search" HBox.hgrow="ALWAYS">
+                    <cursor>
+                        <Cursor fx:constant="HAND"/>
+                    </cursor>
+                </TextField>
+                <MenuButton mnemonicParsing="false" text="User">
+                    <items>
+                        <MenuItem mnemonicParsing="false" text="Change user"/>
+                        <MenuItem mnemonicParsing="false" text="Log out"/>
+                    </items>
+                    <cursor>
+                        <Cursor fx:constant="HAND"/>
+                    </cursor>
+                </MenuButton>
+            </HBox>
+            <AnchorPane fx:id="contentPane"/>
+        </VBox>
+    </HBox>
+    <VBox fx:id="overlay" visible="false" pickOnBounds="false" styleClass="overlay">
+        <Label text="Add Project"/>
+        <TextField promptText="Name" fx:id="projectNameField"/>
+        <TextArea promptText="Description" fx:id="projectDescriptionField"/>
+        <DatePicker fx:id="projectDatePicker"/>
+        <Button text="Save" onAction="#createProject"/>
     </VBox>
-    <VBox HBox.hgrow="ALWAYS">
-        <HBox styleClass="header">
-            <TextField id="searchbar" focusTraversable="false" promptText="Search" HBox.hgrow="ALWAYS">
-                <cursor>
-                    <Cursor fx:constant="HAND"/>
-                </cursor>
-            </TextField>
-            <MenuButton mnemonicParsing="false" text="User">
-                <items>
-                    <MenuItem mnemonicParsing="false" text="Change user"/>
-                    <MenuItem mnemonicParsing="false" text="Log out"/>
-                </items>
-                <cursor>
-                    <Cursor fx:constant="HAND"/>
-                </cursor>
-            </MenuButton>
-        </HBox>
-        <AnchorPane fx:id="contentPane"/>
-<!--        <fx:include source="content_view.fxml" />-->
-    </VBox>
-</HBox>
+
+</StackPane>

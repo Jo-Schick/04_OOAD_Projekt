@@ -1,20 +1,29 @@
 package de.hsos.ooad.projektmanagement;
 
 import de.hsos.ooad.projektmanagement.tasks.Manager;
+import de.hsos.ooad.projektmanagement.tasks.Project;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.Map;
 
 public class AppViewController {
 
     private ContentViewController contentController;
+    private Manager manager = Manager.getInstance();
     private Label activeLabel;
 
     @FXML
@@ -23,8 +32,19 @@ public class AppViewController {
     @FXML
     private VBox projectList;
 
+    @FXML
+    private VBox overlay;
+
+    @FXML
+    private TextField projectNameField;
+
+    @FXML
+    private TextArea projectDescriptionField;
+
+    @FXML
+    private DatePicker projectDatePicker;
+
     public void initialize() {
-        Manager manager = Manager.getInstance();
         loadContentView();
 
         Map<Integer, String> allProjects = manager.getAllProjects();
@@ -44,6 +64,22 @@ public class AppViewController {
                 firstProject = false;
                 setActiveProject(label, projectId);
             }
+        }
+    }
+
+    private void updateProjectList() {
+        projectList.getChildren().clear();
+
+        Map<Integer, String> allProjects = manager.getAllProjects();
+        for (Map.Entry<Integer, String> entry : allProjects.entrySet()) {
+            int projectId = entry.getKey();
+            String projectName = entry.getValue();
+
+            Label label = new Label(projectName);
+            label.setCursor(Cursor.HAND);
+            projectList.getChildren().add(label);
+
+            label.setOnMouseClicked(event -> onProjectClick(label, projectId));
         }
     }
 
@@ -81,5 +117,31 @@ public class AppViewController {
         if (contentController != null) {
             contentController.setProject(projectId);
         }
+    }
+
+    public void createProject() {
+        String projectName = projectNameField.getText();
+        String projectDescription = projectDescriptionField.getText();
+        Date projectDeadline = Date.from(projectDatePicker.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date createDate = new Date();
+
+        if (projectName.isEmpty() || projectDescription.isEmpty() || projectDeadline == null) {
+            System.out.println("Bitte alle Felder ausfüllen!");
+            return;
+        }
+
+        manager.addProject(projectName, projectDescription, projectDeadline, createDate, Color.BLUE);
+        updateProjectList();
+        hideOverlay();
+    }
+
+    public void showOverlay() {
+        overlay.setVisible(true);
+        overlay.setPickOnBounds(true);
+    }
+
+    public void hideOverlay() {
+        overlay.setVisible(false);
+        overlay.setPickOnBounds(false);
     }
 }

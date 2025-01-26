@@ -12,16 +12,21 @@ public class ContentViewController {
     @FXML
     private Label projectName;
 
-    public void initialize() {
-        // Vermeide NullPointerException, falls das Projekt noch nicht gesetzt ist
-        if (project != null) {
+    @FXML
+    private Label dateAdded;
+
+    @FXML
+    private Label deadline;
+
+    public void initialize() {if (project != null) {
             projectName.setText(project.getName());
+            dateAdded.setText(project.getCreateDate().toString());
+            deadline.setText(project.getDeadline().toString());
         }
     }
 
     public void setProject(int projectId) {
-        // Hole das Projekt basierend auf der ID und setze es
         this.project = Manager.getInstance().getProject(projectId);
-        projectName.setText(project.getName());
+        initialize();
     }
 }
