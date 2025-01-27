@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="de.hsos.ooad.projektmanagement.AddTaskOverlayController" fx:id="overlay" styleClass="overlay">
+    <Label text="Add Task"/>
+    <TextField promptText="Name" fx:id="taskNameField"/>
+    <TextArea promptText="Description" fx:id="taskDescriptionField"/>
+    <DatePicker fx:id="taskDatePicker"/>
+    <Button text="Save" onAction="#saveTask"/>
+</VBox>

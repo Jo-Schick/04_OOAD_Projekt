@@ -1,32 +1,28 @@
 package de.hsos.ooad.projektmanagement;
 
 import de.hsos.ooad.projektmanagement.tasks.Manager;
-import de.hsos.ooad.projektmanagement.tasks.Project;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
-import javafx.scene.control.DatePicker;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Map;
-import java.util.ResourceBundle;
 
 public class AppViewController {
 
     private ContentViewController contentController;
-    private Manager manager = Manager.getInstance();
+    private final Manager manager = Manager.getInstance();
     private Label activeLabel;
 
     @FXML
@@ -34,18 +30,6 @@ public class AppViewController {
 
     @FXML
     private VBox projectList;
-
-    @FXML
-    private VBox overlay;
-
-    @FXML
-    private TextField projectNameField;
-
-    @FXML
-    private TextArea projectDescriptionField;
-
-    @FXML
-    private DatePicker projectDatePicker;
 
 
     public void initialize() {
@@ -123,10 +107,32 @@ public class AppViewController {
         }
     }
 
-    public void createProject() {
-        String projectName = projectNameField.getText();
-        String projectDescription = projectDescriptionField.getText();
-        Date projectDeadline = Date.from(projectDatePicker.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant());
+    public void showOverlay() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
+            Parent root = loader.load();
+
+            AddProjectOverlayController overlayController = loader.getController();
+
+            Stage overlayStage = new Stage();
+            overlayController.setStage(overlayStage);
+
+            overlayController.setOnSaveCallback(this::createProject);
+
+            overlayStage.initModality(Modality.APPLICATION_MODAL);
+            overlayStage.setTitle("Add Task");
+
+            Scene scene = new Scene(root);
+            overlayStage.setScene(scene);
+
+            overlayStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void createProject(String projectName, String projectDescription, LocalDate projectDate) {
+        Date projectDeadline = Date.from(projectDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
         Date createDate = new Date();
 
         if (projectName.isEmpty() || projectDescription.isEmpty() || projectDeadline == null) {
@@ -136,16 +142,5 @@ public class AppViewController {
 
         manager.addProject(projectName, projectDescription, projectDeadline, createDate, Color.BLUE);
         updateProjectList();
-        hideOverlay();
-    }
-
-    public void showOverlay() {
-        overlay.setVisible(true);
-        overlay.setPickOnBounds(true);
-    }
-
-    public void hideOverlay() {
-        overlay.setVisible(false);
-        overlay.setPickOnBounds(false);
     }
 }

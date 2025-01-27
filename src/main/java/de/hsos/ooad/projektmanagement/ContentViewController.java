@@ -4,46 +4,42 @@ import de.hsos.ooad.projektmanagement.tasks.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 
 public class ContentViewController {
 
     private Project project;
-    @FXML
-    private TextField taskNameField;
-    @FXML
-    private TextArea taskDescriptionField;
-    @FXML
-    private DatePicker taskDatePicker;
-    @FXML
-    private VBox overlay;
-    @FXML
-    private Label taskCount;
-    @FXML
-    private Label inProgressCount;
-    @FXML
-    private Label doneCount;
+
     @FXML
     private VBox taskToDoList;
+
     @FXML
-    public VBox taskInProgressList;
+    private VBox taskInProgressList;
+
     @FXML
-    public VBox taskDoneList;
+    private VBox taskDoneList;
+
     @FXML
     private Label projectName;
+
     @FXML
     private Label dateAdded;
+
     @FXML
     private Label deadline;
+
     @FXML
     private Label projectDescription;
 
@@ -57,26 +53,26 @@ public class ContentViewController {
         }
     }
 
-    public void createTask() {
-        String taskName = taskNameField.getText();
-        String taskDescription = taskDescriptionField.getText();
-        Date taskDeadline = Date.from(taskDatePicker.getValue().atStartOfDay(ZoneId.systemDefault()).toInstant());
-        Date createDate = new Date();
-
-        if (taskName.isEmpty() || taskDescription.isEmpty() || taskDeadline == null) {
+    public void createTask(String taskName, String taskDescription, LocalDate taskDate) {
+        if (taskName == null || taskName.isEmpty() ||
+                taskDescription == null || taskDescription.isEmpty() ||
+                taskDate == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }
 
-        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7,"yes","no"));
+        Date taskDeadline = Date.from(taskDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date createDate = new Date();
+
+        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"));
         loadTaskList();
-        hideOverlay();
     }
 
     private void loadTaskList() {
         taskToDoList.getChildren().clear();
         taskInProgressList.getChildren().clear();
         taskDoneList.getChildren().clear();
+
         for (int taskId : project.getTasks()) {
             loadTaskView(taskId);
         }
@@ -112,12 +108,26 @@ public class ContentViewController {
     }
 
     public void showOverlay() {
-        overlay.setVisible(true);
-        overlay.setPickOnBounds(true);
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_task_overlay.fxml"));
+            Parent root = loader.load();
 
-    public void hideOverlay() {
-        overlay.setVisible(false);
-        overlay.setPickOnBounds(false);
+            AddTaskOverlayController overlayController = loader.getController();
+
+            Stage overlayStage = new Stage();
+            overlayController.setStage(overlayStage);
+
+            overlayController.setOnSaveCallback(this::createTask);
+
+            overlayStage.initModality(Modality.APPLICATION_MODAL);
+            overlayStage.setTitle("Add Task");
+
+            Scene scene = new Scene(root);
+            overlayStage.setScene(scene);
+
+            overlayStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
