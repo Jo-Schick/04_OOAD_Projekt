@@ -4,6 +4,7 @@ import de.hsos.ooad.projektmanagement.tasks.Manager;
 import de.hsos.ooad.projektmanagement.tasks.Project;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.control.DatePicker;
@@ -15,10 +16,12 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
 import java.io.IOException;
+import java.net.URL;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Map;
+import java.util.ResourceBundle;
 
 public class AppViewController {
 
@@ -43,6 +46,7 @@ public class AppViewController {
 
     @FXML
     private DatePicker projectDatePicker;
+
 
     public void initialize() {
         loadContentView();

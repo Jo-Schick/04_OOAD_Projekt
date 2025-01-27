@@ -43,7 +43,7 @@
                 <String fx:value="field"/>
                 <String fx:value="project-description"/>
             </styleClass>
-            <Label styleClass="project-description-label" text="Beschreibung des Projekts"/>
+            <Label fx:id="projectDescription" styleClass="project-description-label" text="Beschreibung des Projekts"/>
         </VBox>
         <GridPane hgap="20.0" vgap="10.0">
             <columnConstraints>
@@ -76,25 +76,30 @@
             <HBox>
                 <Label styleClass="to-do-label" text="To Do"/>
                 <Region HBox.hgrow="ALWAYS" />
-                <Label styleClass="btn-add" text="+">
+                <Button styleClass="btn-add" text="+" onAction="#showOverlay">
                     <cursor>
                         <Cursor fx:constant="HAND"/>
                     </cursor>
-                </Label>
+                </Button>
             </HBox>
-            <VBox id="to-do-list" styleClass="task-list">
-                <fx:include source="task_view.fxml"/>
+            <VBox id="to-do-list" styleClass="task-list" fx:id="taskToDoList">
             </VBox>
         </VBox>
         <VBox id="in-progress-list" prefHeight="600.0" prefWidth="300.0" styleClass="field">
             <Label styleClass="in-progress-label" text="In progress"/>
-            <VBox id="in-progress-list" styleClass="task-list">
-                <fx:include source="task_view.fxml"/>
+            <VBox id="in-progress-list" styleClass="task-list" fx:id="taskInProgressList">
             </VBox>
         </VBox>
         <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
             <Label styleClass="done-label" text="Done"/>
-            <VBox id="done-list" styleClass="task-list"/>
+            <VBox id="done-list" styleClass="task-list" fx:id="taskDoneList"/>
         </VBox>
     </HBox>
+    <VBox fx:id="overlay" visible="false" pickOnBounds="false" styleClass="overlay">
+        <Label text="Add Task"/>
+        <TextField promptText="Name" fx:id="taskNameField"/>
+        <TextArea promptText="Description" fx:id="taskDescriptionField"/>
+        <DatePicker fx:id="taskDatePicker"/>
+        <Button text="Save" onAction="#createTask"/>
+    </VBox>
 </VBox>
