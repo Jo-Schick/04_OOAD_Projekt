@@ -2,7 +2,6 @@ package de.hsos.ooad.projektmanagement.tasks;
 
 import javafx.scene.paint.Color;
 
-import java.lang.reflect.Array;
 import java.util.*;
 
 public class Manager {
@@ -47,10 +46,6 @@ public class Manager {
         pc.addTask(projectId, taskId);
     }
 
-    public void changeTaskPriority(int taskId, int priority) {
-
-    }
-
     public void removeTask(int id) {
         tc.remove(id);
     }
@@ -63,8 +58,12 @@ public class Manager {
         uc.remove(id);
    }
 
-   public void assignTask(Task task, User user) {
-        user.assignTask(task);
+   public void assignTask(int taskId, int userId) {
+        tc.assignUser(taskId, userId);
+   }
+
+   public void unassignTask(int taskId, int userId) {
+        tc.unassignUser(taskId, userId);
    }
 
    public User getUser(int id) {
@@ -85,6 +84,15 @@ public class Manager {
        }
 
        return tasks;
+   }
+
+   public ArrayList<User> getUsersByTask(int taskId) {
+        ArrayList<User> users = new ArrayList<>();
+        Set<Integer> userIDs = tc.getAssignedUsers(taskId);
+        for(Integer userID : userIDs) {
+            users.add(uc.get(userID));
+        }
+        return users;
    }
 
    public void changeTaskPriority(int id, Priority priority) {

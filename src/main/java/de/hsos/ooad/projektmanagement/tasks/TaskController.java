@@ -1,8 +1,6 @@
 package de.hsos.ooad.projektmanagement.tasks;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class TaskController implements Controller<Task> {
     private final Map<Integer, Task> tasks = new HashMap<Integer, Task>();
@@ -49,5 +47,17 @@ public class TaskController implements Controller<Task> {
 
     public void changePriority(int id, Priority priority){
         tasks.get(id).setPriority(priority);
+    }
+
+    public void assignUser(int taskId, int userId){
+        tasks.get(taskId).assignUser(userId);
+    }
+
+    public void unassignUser(int taskId, int userId){
+        tasks.get(taskId).unassignUser(userId);
+    }
+
+    public Set<Integer> getAssignedUsers(int taskId){
+        return tasks.get(taskId).getAssignedUsers();
     }
 }

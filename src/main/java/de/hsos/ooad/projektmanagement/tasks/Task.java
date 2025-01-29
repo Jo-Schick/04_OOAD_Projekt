@@ -1,6 +1,8 @@
 package de.hsos.ooad.projektmanagement.tasks;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Task {
     private int id;
@@ -11,6 +13,7 @@ public class Task {
     private Status status;
     private User author;
     private Priority priority;
+    private Set<Integer> assignedUsers = new HashSet<>();
 
     public Task(int id, String title, String description, Date deadline, Date createDate, Status status, User author, Priority priority) {
         this.id = id;
@@ -73,5 +76,17 @@ public class Task {
 
     public Priority getPriority() {
         return priority;
+    }
+
+    public void assignUser(int userId) {
+        assignedUsers.add(userId);
+    }
+
+    public void unassignUser(int userId) {
+        assignedUsers.remove(userId);
+    }
+
+    public Set<Integer> getAssignedUsers() {
+        return assignedUsers;
     }
 }
