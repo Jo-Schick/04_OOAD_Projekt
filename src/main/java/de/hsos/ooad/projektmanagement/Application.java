@@ -41,11 +41,11 @@ public class Application extends javafx.application.Application {
         manager.addTask("Mach fertig", "Test", new Date(2025, 10, 5), new Date(2035, 1, 25), Status.TO_DO, 0, manager.getUser(0), Priority.Medium);
         manager.addTask("Neue Aufgabe", "Test", new Date(2025, 10, 5), new Date(2010, 1, 25), Status.WORK_IN_PROGRESS, 0, manager.getUser(0), Priority.High);
 
-        manager.assignTask(manager.getTask(1).getId(), manager.getUser(2).getId());
-        manager.assignTask(manager.getTask(2).getId(), manager.getUser(3).getId());
-        manager.assignTask(manager.getTask(3).getId(), manager.getUser(1).getId());
-        manager.assignTask(manager.getTask(4).getId(), manager.getUser(2).getId());
-        manager.assignTask(manager.getTask(5).getId(), manager.getUser(3).getId());
+        manager.assignTask(0, 2);
+        manager.assignTask(1, 3);
+        manager.assignTask(2, 1);
+        manager.assignTask(3, 2);
+        manager.assignTask(4, 3);
     }
 
     public static void main(String[] args) {

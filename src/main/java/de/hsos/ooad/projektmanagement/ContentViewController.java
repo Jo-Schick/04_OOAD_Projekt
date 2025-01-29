@@ -64,7 +64,7 @@ public class ContentViewController {
         Date taskDeadline = Date.from(taskDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
         Date createDate = new Date();
 
-        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"));
+        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"), Priority.Low);
         loadTaskList();
     }
 
