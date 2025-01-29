@@ -21,7 +21,7 @@ public class Manager {
     }
 
     public void addProject(String name, String description, Date deadline, Date createDate, Color color) {
-        pc.addProject(name, description, deadline, createDate, color);
+        pc.add(new Project(pc.getCounter(), name, description, deadline, createDate, color));
     }
 
     public void changeProject(int taskId, int newProjectId, int oldProjectId) {
@@ -29,36 +29,38 @@ public class Manager {
     }
 
     public void removeProject(int id) {
-        pc.removeProject(id);
-    }
-
-    public void setProject(int id) {
-        pc.setProject(id);
+        pc.remove(id);
     }
 
     public Project getProject(int id) {
-        return pc.getProject(id);
+        return pc.get(id);
     }
 
     public Map<Integer, String> getAllProjects() {
         return pc.getAllProjects();
     }
 
-    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int projectId, User author) {
-        int taskId = tc.addTask(title, description, deadline, createDate, status, author);
+    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int projectId, User author, Priority priority) {
+
+        int taskId = tc.getCounter();
+        tc.add(new Task(taskId, title, description, deadline, createDate, status, author, priority));
         pc.addTask(projectId, taskId);
     }
 
+    public void changeTaskPriority(int taskId, int priority) {
+
+    }
+
     public void removeTask(int id) {
-        tc.removeTask(id);
+        tc.remove(id);
     }
 
    public void addUser(String name, String email) {
-        uc.addUser(name, email);
+        uc.add(new User(uc.getCounter(), name, email));
    }
 
    public void removeUser(int id) {
-        uc.removeUser(id);
+        uc.remove(id);
    }
 
    public void assignTask(Task task, User user) {
@@ -66,11 +68,11 @@ public class Manager {
    }
 
    public User getUser(int id) {
-        return uc.getUser(id);
+        return uc.get(id);
    }
 
    public Task getTask(int id) {
-        return tc.getTask(id);
+        return tc.get(id);
    }
 
    public ArrayList<Task> getTasksByProject(int projectId) {
@@ -79,9 +81,13 @@ public class Manager {
 
        ArrayList<Task> tasks = new ArrayList<>();
        for(Integer taskID : tasksIDs) {
-           tasks.add(tc.getTask(taskID));
+           tasks.add(tc.get(taskID));
        }
 
        return tasks;
+   }
+
+   public void changeTaskPriority(int id, Priority priority) {
+        tc.changePriority(id, priority);
    }
 }

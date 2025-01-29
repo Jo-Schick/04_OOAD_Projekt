@@ -4,19 +4,22 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-public class TaskController {
+public class TaskController implements Controller<Task> {
     private final Map<Integer, Task> tasks = new HashMap<Integer, Task>();
     private int counter = 0;
 
     public TaskController() {}
 
-    public int addTask(String title, String description, Date deadline, Date createDate, Status status, User author) {
-        counter++;
-        tasks.put(counter, new Task(counter, title, description, deadline, createDate, status, author));
+    public int getCounter() {
         return counter;
     }
 
-    public void removeTask(int id){
+    public void add(Task task) {
+        tasks.put(task.getId(), task);
+        counter++;
+    }
+
+    public void remove(int id){
         tasks.remove(id);
     }
 
@@ -32,11 +35,19 @@ public class TaskController {
         tasks.get(id).setDescription(description);
     }
 
-    public Task getTask(int id){
+    public void changeTitle(int id, String title){
+        tasks.get(id).setTitle(title);
+    }
+
+    public Task get(int id){
         return tasks.get(id);
     }
 
     public Map<Integer, Task> getTasks() {
         return tasks;
+    }
+
+    public void changePriority(int id, Priority priority){
+        tasks.get(id).setPriority(priority);
     }
 }

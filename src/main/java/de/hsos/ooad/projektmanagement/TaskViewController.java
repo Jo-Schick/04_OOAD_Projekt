@@ -24,8 +24,7 @@ public class TaskViewController {
     @FXML
     private Label taskDateAdded;
 
-    public TaskViewController() {}
-    private void initialize() {
+    public void initialize() {
         if (task != null) {
             taskTitle.setText(task.getTitle());
             taskPrio.setText("not yet implemented"); //TODO

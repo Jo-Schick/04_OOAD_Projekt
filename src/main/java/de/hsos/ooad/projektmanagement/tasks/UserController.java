@@ -3,22 +3,26 @@ package de.hsos.ooad.projektmanagement.tasks;
 import java.util.HashMap;
 import java.util.Map;
 
-public class UserController {
+public class UserController implements Controller<User> {
     private Map<Integer, User> users = new HashMap<>();
     private int counter = 0;
 
     public UserController() {}
 
-    public void addUser(String name, String email) {
-        users.put(counter, new User(counter, name, email));
+    public int getCounter() {
+        return counter;
+    }
+
+    public void add(User user) {
+        users.put(user.getId(), user);
         counter++;
     }
 
-    public void removeUser(int id) {
+    public void remove(int id) {
         users.remove(id);
     }
 
-    public User getUser(int id) {
+    public User get(int id) {
         return users.get(id);
     }
 }

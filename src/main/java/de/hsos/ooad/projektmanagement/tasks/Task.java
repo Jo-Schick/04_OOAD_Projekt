@@ -10,8 +10,9 @@ public class Task {
     private Date createDate;
     private Status status;
     private User author;
+    private Priority priority;
 
-    public Task(int id, String title, String description, Date deadline, Date createDate, Status status, User author) {
+    public Task(int id, String title, String description, Date deadline, Date createDate, Status status, User author, Priority priority) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -19,8 +20,8 @@ public class Task {
         this.createDate = createDate;
         this.status = status;
         this.author = author;
+        this.priority = priority;
     }
-
 
     public int getId() {
         return id;
@@ -64,5 +65,13 @@ public class Task {
 
     public User getAuthor() {
         return author;
+    }
+
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
+
+    public Priority getPriority() {
+        return priority;
     }
 }

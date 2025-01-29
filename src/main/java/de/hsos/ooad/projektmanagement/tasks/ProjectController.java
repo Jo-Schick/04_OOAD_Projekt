@@ -7,26 +7,26 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 
-public class ProjectController {
+public class ProjectController implements Controller<Project> {
     private Map<Integer, Project> projects = new HashMap<>();
     private int counter = 0;
 
     public ProjectController() {}
 
-    public void addProject(String name, String description, Date deadline, Date createDate, Color color) {
-        projects.put(counter, new Project(counter, name, description, deadline, createDate, color));
+    public int getCounter(){
+        return counter;
+    }
+
+    public void add(Project project) {
+        projects.put(project.getId(), project);
         counter++;
     }
 
-    public void removeProject(int id) {
+    public void remove(int id) {
         projects.remove(id);
     }
 
-    public void setProject(int id) {
-        Project project = projects.get(id);
-    }
-
-    public Project getProject(int id) {
+    public Project get(int id) {
         return projects.get(id);
     }
 
