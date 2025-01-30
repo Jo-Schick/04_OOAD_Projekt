@@ -53,20 +53,6 @@ public class ContentViewController {
         }
     }
 
-    public void createTask(String taskName, String taskDescription, LocalDate taskDate) {
-        if (taskName == null || taskName.isEmpty() ||
-                taskDescription == null || taskDescription.isEmpty() ||
-                taskDate == null) {
-            System.out.println("Bitte alle Felder ausfüllen!");
-            return;
-        }
-
-        Date taskDeadline = Date.from(taskDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
-        Date createDate = new Date();
-
-        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"), Priority.Low);
-        loadTaskList();
-    }
 
     private void loadTaskList() {
         taskToDoList.getChildren().clear();
@@ -107,7 +93,7 @@ public class ContentViewController {
         initialize();
     }
 
-    public void showOverlay() {
+    public void showAddOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_task_overlay.fxml"));
             Parent root = loader.load();
@@ -129,5 +115,20 @@ public class ContentViewController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void createTask(String taskName, String taskDescription, LocalDate taskDate) {
+        if (taskName == null || taskName.isEmpty() ||
+                taskDescription == null || taskDescription.isEmpty() ||
+                taskDate == null) {
+            System.out.println("Bitte alle Felder ausfüllen!");
+            return;
+        }
+
+        Date taskDeadline = Date.from(taskDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date createDate = new Date();
+
+        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"), Priority.Low);
+        loadTaskList();
     }
 }

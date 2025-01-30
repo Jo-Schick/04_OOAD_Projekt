@@ -77,7 +77,7 @@
                 <HBox>
                     <Label styleClass="to-do-label" text="To Do"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Button styleClass="btn-add" text="+" onAction="#showOverlay">
+                    <Button styleClass="btn-add" text="+" onAction="#showAddOverlay">
                         <cursor>
                             <Cursor fx:constant="HAND"/>
                         </cursor>
