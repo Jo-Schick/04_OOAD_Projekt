@@ -132,15 +132,15 @@ public class AppViewController {
     }
 
     public void createProject(String projectName, String projectDescription, LocalDate projectDate) {
-        Date projectDeadline = Date.from(projectDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
-        Date createDate = new Date();
+        LocalDate projectDeadline = projectDate;
+        LocalDate createDate = LocalDate.now();
 
         if (projectName.isEmpty() || projectDescription.isEmpty() || projectDeadline == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }
 
-        manager.addProject(projectName, projectDescription, projectDeadline, createDate, Color.BLUE);
+        manager.addProject(projectName, projectDescription, projectDeadline, createDate);
         updateProjectList();
     }
 }

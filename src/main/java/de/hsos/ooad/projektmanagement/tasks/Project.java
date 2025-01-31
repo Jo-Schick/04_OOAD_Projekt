@@ -2,6 +2,7 @@ package de.hsos.ooad.projektmanagement.tasks;
 
 import javafx.scene.paint.Color;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashSet;
 
@@ -9,8 +10,8 @@ public class Project {
     private int id;
     private String name;
     private String description;
-    private Date deadline;
-    private Date createDate;
+    private LocalDate deadline;
+    private LocalDate createDate;
     private HashSet<Integer> tasks = new HashSet<>();
 
     /**
@@ -20,7 +21,7 @@ public class Project {
      * @param deadline Deadline des Projektes
      * @param createDate Erstelldatum des Projektes
      */
-    public Project(int id, String name, String description, Date deadline, Date createDate) {
+    public Project(int id, String name, String description, LocalDate deadline, LocalDate createDate) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -73,7 +74,7 @@ public class Project {
     /**
      * @return Datum, an dem das Projekt erstellt wurde
      */
-    public Date getCreateDate() {
+    public LocalDate getCreateDate() {
         return createDate;
     }
 
@@ -94,14 +95,14 @@ public class Project {
     /**
      * @return Deadline des Projektes
      */
-    public Date getDeadline() {
+    public LocalDate getDeadline() {
         return deadline;
     }
 
     /**
      * @param deadline neue Deadline des Projektes
      */
-    public void setDeadline(Date deadline) {
+    public void setDeadline(LocalDate deadline) {
         this.deadline = deadline;
     }
 }

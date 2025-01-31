@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
 public class TaskViewController {
@@ -37,13 +38,15 @@ public class TaskViewController {
     @FXML
     private Label taskDateAdded;
 
+    private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
     //TODO: description field oder description anzeigen beim hovern
     public void initialize() {
         if (task != null) {
             taskTitle.setText(task.getTitle());
             setTaskPrio();
             setTaskParticipant();
-            taskDateAdded.setText(task.getCreateDate().toString());
+            taskDateAdded.setText(task.getCreateDate().format(dateFormatter));
             setContextMenu();
         }
     }

@@ -1,5 +1,6 @@
 package de.hsos.ooad.projektmanagement.tasks;
 
+import java.time.LocalDate;
 import java.util.*;
 
 public class TaskController implements Controller<Task> {
@@ -40,7 +41,7 @@ public class TaskController implements Controller<Task> {
      * @param id id des Task
      * @param deadline neue Deadline
      */
-    public void changeDeadline(int id, Date deadline){
+    public void changeDeadline(int id, LocalDate deadline){
         tasks.get(id).setDeadline(deadline);
     }
 

@@ -14,8 +14,10 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 public class ContentViewController {
@@ -43,12 +45,16 @@ public class ContentViewController {
     @FXML
     private Label projectDescription;
 
+    private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
     public void initialize() {
         if (project != null) {
             projectName.setText(project.getName());
             projectDescription.setText(project.getDescription());
-            dateAdded.setText(project.getCreateDate().toString());
-            deadline.setText(project.getDeadline().toString());
+
+            dateAdded.setText(project.getCreateDate().format(dateFormatter));  // Korrekte Formatierung für LocalDate
+            deadline.setText(project.getDeadline().format(dateFormatter));  // Korrekte Formatierung für LocalDate
+
             loadTaskList();
         }
     }
@@ -125,8 +131,8 @@ public class ContentViewController {
             return;
         }
 
-        Date taskDeadline = Date.from(taskDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
-        Date createDate = new Date();
+        LocalDate taskDeadline = taskDate;
+        LocalDate createDate = LocalDate.now();
 
         Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"), Priority.Low);
         loadTaskList();

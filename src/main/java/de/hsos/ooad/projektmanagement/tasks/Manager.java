@@ -2,6 +2,7 @@ package de.hsos.ooad.projektmanagement.tasks;
 
 import javafx.scene.paint.Color;
 
+import java.time.LocalDate;
 import java.util.*;
 
 public class Manager {
@@ -9,7 +10,7 @@ public class Manager {
     private ProjectController pc = new ProjectController();
     private TaskController tc = new TaskController();
     private UserController uc = new UserController();
-    
+
     /**
      * @return der Manager als singleton pattern
      */
@@ -26,7 +27,7 @@ public class Manager {
      * @param deadline Deadline des Projektes
      * @param createDate Datum an dem das Projekt erstellt wird
      */
-    public void addProject(String name, String description, Date deadline, Date createDate) {
+    public void addProject(String name, String description, LocalDate deadline, LocalDate createDate) {
         pc.add(new Project(pc.getCounter(), name, description, deadline, createDate));
     }
 
@@ -71,7 +72,7 @@ public class Manager {
      * @param author Author des Tasks
      * @param priority Priorität des Tasks
      */
-    public void addTask(String title, String description, Date deadline, Date createDate, Status status, int projectId, User author, Priority priority) {
+    public void addTask(String title, String description, LocalDate deadline, LocalDate createDate, Status status, int projectId, User author, Priority priority) {
 
         int taskId = tc.getCounter();
         tc.add(new Task(taskId, title, description, deadline, createDate, status, author, priority));

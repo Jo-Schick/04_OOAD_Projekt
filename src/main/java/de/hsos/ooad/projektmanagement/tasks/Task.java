@@ -1,5 +1,6 @@
 package de.hsos.ooad.projektmanagement.tasks;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
@@ -8,8 +9,8 @@ public class Task {
     private int id;
     private String title;
     private String description;
-    private Date deadline;
-    private Date createDate;
+    private LocalDate deadline;
+    private LocalDate createDate;
     private Status status;
     private User author;
     private Priority priority;
@@ -25,7 +26,7 @@ public class Task {
      * @param author Author des Tasks
      * @param priority Priorität des Tasks
      */
-    public Task(int id, String title, String description, Date deadline, Date createDate, Status status, User author, Priority priority) {
+    public Task(int id, String title, String description, LocalDate deadline, LocalDate createDate, Status status, User author, Priority priority) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -60,14 +61,14 @@ public class Task {
     /**
      * @return Deadline des Tasks
      */
-    public Date getDeadline() {
+    public LocalDate getDeadline() {
         return deadline;
     }
 
     /**
      * @param deadline neue Deadline des Tasks
      */
-    public void setDeadline(Date deadline) {
+    public void setDeadline(LocalDate deadline) {
         this.deadline = deadline;
     }
 
@@ -102,7 +103,7 @@ public class Task {
     /**
      * @return Erstelldatum des Tasks
      */
-    public Date getCreateDate() {
+    public LocalDate getCreateDate() {
         return createDate;
     }
 
