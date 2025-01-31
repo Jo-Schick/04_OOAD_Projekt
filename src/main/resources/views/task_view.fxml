@@ -9,14 +9,14 @@
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="de.hsos.ooad.projektmanagement.TaskViewController" styleClass="task">
+      fx:controller="de.hsos.ooad.projektmanagement.TaskViewController" styleClass="task" fx:id="taskView">
     <cursor>
-        <Cursor fx:constant="OPEN_HAND"/>
+        <Cursor fx:constant="HAND"/>
     </cursor>
     <HBox>
         <Label fx:id="taskTitle" styleClass="task-title" text="Mach fertig"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Label fx:id="taskPrio" styleClass="prio-medium" text="Medium">
+        <Label fx:id="taskPrio" styleClass="prio-low" text="Medium">
             <cursor>
                 <Cursor fx:constant="HAND"/>
             </cursor>
