@@ -33,8 +33,10 @@ public class Application extends javafx.application.Application {
         manager.addUser("Lia", "lia.siegbert@hs-osnabrueck.de");
         manager.addUser("Jonas", "jonas.schick@hs-osnabrueck.de");
 
-        manager.addProject("Projekt 1", "", LocalDate.of(2025, 10, 5), LocalDate.of(2025, 1, 25));
-        manager.addProject("Projekt 2", "", LocalDate.of(2025, 10, 5), LocalDate.of(2025, 1, 25));
+        manager.addProject("Projekt 1", "", LocalDate.of(2025, 10, 5), LocalDate.now());
+        manager.addProject("Projekt 2", "", LocalDate.of(2025, 10, 5), LocalDate.now());
+
+        manager.assignProject(0, 1);
 
         manager.addTask("Mach fertig", "Test", LocalDate.of(2025, 10, 5), LocalDate.of(2012, 1, 25), Status.TO_DO, 0, manager.getUser(0), Priority.Low);
         manager.addTask("Neue Aufgabe", "Test", LocalDate.of(2025, 10, 5), LocalDate.of(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0), Priority.Low);

@@ -2,10 +2,7 @@ package de.hsos.ooad.projektmanagement.tasks;
 
 import javafx.scene.paint.Color;
 
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import java.util.*;
 
 public class ProjectController implements Controller<Project> {
     private Map<Integer, Project> projects = new HashMap<>();
@@ -21,9 +18,9 @@ public class ProjectController implements Controller<Project> {
     /**
      * @param project Project, welches zur Liste hinzugefügt wird
      */
-    public void add(Project project) {
+    public int add(Project project) {
         projects.put(project.getId(), project);
-        counter++;
+        return counter++;
     }
 
     /**
@@ -81,6 +78,34 @@ public class ProjectController implements Controller<Project> {
             map.put(project.getId(), project.getName());
         }
         return map;
+    }
+
+    /**
+     * Einen User einem Task zuweisen
+     *
+     * @param projectId id des Tasks
+     * @param userId id des Users
+     */
+    public void assignUser(int projectId, int userId){
+        projects.get(projectId).assignUser(userId);
+    }
+
+    /**
+     * Zuweisung eines Users wieder entfernen
+     *
+     * @param projectId id des Tasks
+     * @param userId id des Users
+     */
+    public void unassignUser(int projectId, int userId){
+        projects.get(projectId).unassignUser(userId);
+    }
+
+    /**
+     * @param projectId id des Task
+     * @return ids aller zugewiesener Users
+     */
+    public Set<Integer> getAssignedUsers(int projectId){
+        return projects.get(projectId).getAssignedUsers();
     }
 
 }

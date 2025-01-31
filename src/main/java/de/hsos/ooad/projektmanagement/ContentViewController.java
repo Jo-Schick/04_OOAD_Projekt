@@ -5,55 +5,58 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ContentViewController {
 
+    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private final Manager manager = Manager.getInstance();
+    @FXML
+    public Label taskCount;
+    @FXML
+    public Label inProgressCount;
+    @FXML
+    public Label doneCount;
+    public Label workers;
     private Project project;
-
     @FXML
     private VBox taskToDoList;
-
     @FXML
     private VBox taskInProgressList;
-
     @FXML
     private VBox taskDoneList;
-
     @FXML
     private Label projectName;
-
     @FXML
     private Label dateAdded;
-
     @FXML
     private Label deadline;
-
     @FXML
     private Label projectDescription;
-
-    private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     public void initialize() {
         if (project != null) {
             projectName.setText(project.getName());
             projectDescription.setText(project.getDescription());
 
-            dateAdded.setText(project.getCreateDate().format(dateFormatter));  // Korrekte Formatierung für LocalDate
-            deadline.setText(project.getDeadline().format(dateFormatter));  // Korrekte Formatierung für LocalDate
+            dateAdded.setText(project.getCreateDate().format(dateFormatter));
+            deadline.setText(project.getDeadline().format(dateFormatter));
+
+            List<String> workerNames = new ArrayList<>();
+            for (Integer i : project.getAssignedUsers()) {
+                workerNames.add(manager.getUser(i).getName());
+            }
+
+            workers.setText(String.join(", ", workerNames));
 
             loadTaskList();
         }
@@ -124,9 +127,7 @@ public class ContentViewController {
     }
 
     public void createTask(String taskName, String taskDescription, LocalDate taskDate) {
-        if (taskName == null || taskName.isEmpty() ||
-                taskDescription == null || taskDescription.isEmpty() ||
-                taskDate == null) {
+        if (taskName == null || taskName.isEmpty() || taskDescription == null || taskDescription.isEmpty() || taskDate == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }

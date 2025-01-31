@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
-
-<VBox  stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="de.hsos.ooad.projektmanagement.AddProjectOverlayController" fx:id="overlay" styleClass="overlay">
+
     <Label text="Add Project"/>
     <TextField promptText="Name" fx:id="projectNameField"/>
     <TextArea promptText="Description" fx:id="projectDescriptionField"/>
     <DatePicker fx:id="projectDatePicker"/>
-    <Button text="Save" onAction="#saveProject"/>
+    <Label text="Mitarbeiter hinzufügen:"/>
+    <VBox fx:id="userListVBox" spacing="5"/>
+    <HBox spacing="10">
+        <Button text="Abbrechen" onAction="#closeOverlay"/>
+        <Button text="Speichern" onAction="#saveProject"/>
+    </HBox>
 </VBox>

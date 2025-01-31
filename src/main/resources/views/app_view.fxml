@@ -38,17 +38,8 @@
             </VBox>
         </VBox>
         <VBox HBox.hgrow="ALWAYS">
-            <HBox styleClass="header">
-                <TextField id="searchbar" focusTraversable="false" promptText="Search" HBox.hgrow="ALWAYS">
-                    <cursor>
-                        <Cursor fx:constant="HAND"/>
-                    </cursor>
-                </TextField>
-                <MenuButton mnemonicParsing="false" text="User">
-                    <items>
-                        <MenuItem mnemonicParsing="false" text="Change user"/>
-                        <MenuItem mnemonicParsing="false" text="Log out"/>
-                    </items>
+            <HBox styleClass="header" alignment="CENTER_RIGHT">
+                <MenuButton fx:id="userMenu" mnemonicParsing="false" text="User">
                     <cursor>
                         <Cursor fx:constant="HAND"/>
                     </cursor>

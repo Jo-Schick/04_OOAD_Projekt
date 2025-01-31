@@ -5,6 +5,7 @@ import javafx.scene.paint.Color;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Set;
 
 public class Project {
     private int id;
@@ -12,6 +13,7 @@ public class Project {
     private String description;
     private LocalDate deadline;
     private LocalDate createDate;
+    private Set<Integer> assignedUsers = new HashSet<>();
     private HashSet<Integer> tasks = new HashSet<>();
 
     /**
@@ -104,5 +106,30 @@ public class Project {
      */
     public void setDeadline(LocalDate deadline) {
         this.deadline = deadline;
+    }
+
+    /**
+     * Einen User dem Task zuweisen
+     *
+     * @param userId id des Users
+     */
+    public void assignUser(int userId) {
+        assignedUsers.add(userId);
+    }
+
+    /**
+     * Zuweisung eines Users wieder entfernen
+     *
+     * @param userId id des Users
+     */
+    public void unassignUser(int userId) {
+        assignedUsers.remove(userId);
+    }
+
+    /**
+     * @return ids aller zugewiesenen User
+     */
+    public Set<Integer> getAssignedUsers() {
+        return assignedUsers;
     }
 }

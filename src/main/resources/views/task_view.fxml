@@ -11,7 +11,7 @@
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="de.hsos.ooad.projektmanagement.TaskViewController" styleClass="task" fx:id="taskView">
     <cursor>
-        <Cursor fx:constant="HAND"/>
+        <Cursor fx:constant="OPEN_HAND"/>
     </cursor>
     <HBox>
         <Label fx:id="taskTitle" styleClass="task-title" text="Mach fertig"/>

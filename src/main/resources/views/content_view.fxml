@@ -43,8 +43,8 @@
                     <String fx:value="field"/>
                     <String fx:value="project-description"/>
                 </styleClass>
-                <Label fx:id="projectDescription" styleClass="project-description-label"
-                       text="Beschreibung des Projekts"/>
+                <Label text="Beschreibung des Projekts" styleClass="project-description-label"/>
+                <Label fx:id="projectDescription" />
             </VBox>
             <GridPane hgap="20.0" vgap="10.0">
                 <columnConstraints>

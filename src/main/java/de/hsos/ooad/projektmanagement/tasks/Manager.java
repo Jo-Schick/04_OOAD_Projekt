@@ -27,8 +27,8 @@ public class Manager {
      * @param deadline Deadline des Projektes
      * @param createDate Datum an dem das Projekt erstellt wird
      */
-    public void addProject(String name, String description, LocalDate deadline, LocalDate createDate) {
-        pc.add(new Project(pc.getCounter(), name, description, deadline, createDate));
+    public int addProject(String name, String description, LocalDate deadline, LocalDate createDate) {
+        return pc.add(new Project(pc.getCounter(), name, description, deadline, createDate));
     }
 
     /**
@@ -67,8 +67,8 @@ public class Manager {
      * @param description Beschreibung des Tasks
      * @param deadline Deadline des Tasks
      * @param createDate Datum an dem der Task erstellt wurde
-     * @param status Status des Task
-     * @param projectId Id des projectes, zu dem der Task gehört
+     * @param status Status des Tasks
+     * @param projectId Id des projects, zu dem der Task gehört
      * @param author Author des Tasks
      * @param priority Priorität des Tasks
      */
@@ -103,7 +103,7 @@ public class Manager {
 
     /**
      * @param taskId id des Tasks
-     * @param userId id des users der dem Tasks zugewiesen werden soll
+     * @param userId id des users der dem Task zugewiesen werden soll
      */
    public void assignTask(int taskId, int userId) {
         tc.assignUser(taskId, userId);
@@ -162,10 +162,43 @@ public class Manager {
    }
 
     /**
+     * @param projectId id des tasks
+     * @return alle Users des Tasks
+     */
+    public List<User> getUsersByProject(int projectId) {
+        ArrayList<User> users = new ArrayList<>();
+        Set<Integer> userIDs = pc.getAssignedUsers(projectId);
+        for(Integer userID : userIDs) {
+            users.add(uc.get(userID));
+        }
+        return users;
+    }
+
+    /**
+     * @param projectId id des Tasks
+     * @param userId id des users der dem Task zugewiesen werden soll
+     */
+    public void assignProject(int projectId, int userId) {
+        pc.assignUser(projectId, userId);
+    }
+
+    /**
+     * @param projectId id des Tasks
+     * @param userId id des users der nicht mehr zu dem Task zugewiesen sein soll
+     */
+    public void unassignProject(int projectId, int userId) {
+        pc.unassignUser(projectId, userId);
+    }
+
+    /**
      * @param id id des tasks
      * @param priority Priority die im Task gesetzt werden soll
      */
    public void changeTaskPriority(int id, Priority priority) {
         tc.changePriority(id, priority);
+   }
+
+   public Map<Integer, String> getAllUsers() {
+       return uc.getAllUsers();
    }
 }

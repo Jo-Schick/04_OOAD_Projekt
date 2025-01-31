@@ -17,9 +17,9 @@ public class TaskController implements Controller<Task> {
     /**
      * @param task Task der hinzugefügt werden soll
      */
-    public void add(Task task) {
+    public int add(Task task) {
         tasks.put(task.getId(), task);
-        counter++;
+        return counter++;
     }
 
     /**

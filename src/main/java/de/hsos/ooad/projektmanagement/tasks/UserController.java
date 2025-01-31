@@ -17,9 +17,9 @@ public class UserController implements Controller<User> {
     /**
      * @param user User der hinzugefügt werden soll
      */
-    public void add(User user) {
+    public int add(User user) {
         users.put(user.getId(), user);
-        counter++;
+        return counter++;
     }
 
     /**
@@ -35,5 +35,16 @@ public class UserController implements Controller<User> {
      */
     public User get(int id) {
         return users.get(id);
+    }
+
+    /**
+     * @return eine Map aus ids als key und namen als string
+     */
+    public Map<Integer, String> getAllUsers() {
+        Map<Integer, String> map = new HashMap<>();
+        for (User user : users.values()) {
+            map.put(user.getId(), user.getName());
+        }
+        return map;
     }
 }
