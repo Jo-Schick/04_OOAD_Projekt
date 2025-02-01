@@ -1,6 +1,7 @@
 package de.hsos.ooad.projektmanagement;
 
 import de.hsos.ooad.projektmanagement.tasks.Manager;
+import de.hsos.ooad.projektmanagement.tasks.Priority;
 import de.hsos.ooad.projektmanagement.tasks.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -135,6 +136,8 @@ public class TaskViewController {
 
             overlayController.setOnSaveCallback(this::editTask);
 
+            overlayController.setTaskData(task.getTitle(), task.getDescription(), task.getDeadline(), task.getAssignedUsers());
+
             overlayStage.initModality(Modality.APPLICATION_MODAL);
             overlayStage.setTitle("Edit Task");
 
@@ -147,7 +150,7 @@ public class TaskViewController {
         }
     }
 
-    public void editTask(String taskName, String taskDescription, LocalDate taskDate, List<Integer> userIds) {
+    public void editTask(String taskName, String taskDescription, LocalDate taskDate, Priority priority, List<Integer> userIds) {
         if (taskName == null || taskName.isEmpty() ||
                 taskDescription == null || taskDescription.isEmpty() ||
                 taskDate == null) {
@@ -157,7 +160,21 @@ public class TaskViewController {
 
         task.setTitle(taskName);
         task.setDescription(taskDescription);
-        taskTitle.setText(taskName);
-        setTaskTooltip();
+        task.setDeadline(taskDate);
+        task.setPriority(priority);
+
+        List<Integer> currentUsers = new ArrayList<>(task.getAssignedUsers());
+        for (Integer userId : currentUsers) {
+            if (!userIds.contains(userId)) {
+                manager.unassignTask(task.getId(), userId);
+            }
+        }
+        for (Integer userId : userIds) {
+            if (!currentUsers.contains(userId)) {
+                manager.assignTask(task.getId(), userId);
+            }
+        }
+
+        updateTaskView();
     }
 }

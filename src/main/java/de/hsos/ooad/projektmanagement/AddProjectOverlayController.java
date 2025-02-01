@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class AddProjectOverlayController {
 
@@ -20,7 +21,7 @@ public class AddProjectOverlayController {
     private TextArea projectDescriptionField;
 
     @FXML
-    private DatePicker projectDatePicker;
+    private DatePicker projectDeadlinePicker;
 
     @FXML
     private VBox userListVBox;
@@ -71,6 +72,17 @@ public class AddProjectOverlayController {
         userListVBox.requestLayout();
     }
 
+    public void setProjectData(String projectName, String projectDescription, LocalDate projectDeadline, Set<Integer> userIds) {
+        projectNameField.setText(projectName);
+        projectDescriptionField.setText(projectDescription);
+        projectDeadlinePicker.setValue(projectDeadline);
+
+        for (CheckBox checkBox : userCheckboxes) {
+            checkBox.setSelected(userIds.contains(checkBox.getUserData()));
+        }
+    }
+
+
     @FXML
     private void closeOverlay() {
         if (stage != null) {
@@ -82,7 +94,7 @@ public class AddProjectOverlayController {
     private void saveProject() {
         String projectName = projectNameField.getText();
         String projectDescription = projectDescriptionField.getText();
-        LocalDate projectDate = projectDatePicker.getValue();
+        LocalDate projectDate = projectDeadlinePicker.getValue();
 
         if (projectName.isEmpty() || projectDescription.isEmpty() || projectDate == null) {
             System.out.println("Bitte alle Felder ausfüllen!");

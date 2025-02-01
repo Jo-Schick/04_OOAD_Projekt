@@ -1,11 +1,9 @@
 package de.hsos.ooad.projektmanagement;
 
 import de.hsos.ooad.projektmanagement.tasks.Manager;
+import de.hsos.ooad.projektmanagement.tasks.Priority;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -13,6 +11,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class AddTaskOverlayController {
 
@@ -23,8 +22,10 @@ public class AddTaskOverlayController {
     private TextArea taskDescriptionField;
 
     @FXML
-    private DatePicker taskDatePicker;
+    private DatePicker taskDeadlinePicker;
 
+    @FXML
+    private ComboBox<Priority> priorityComboBox;
     private Stage stage;
     private OnSaveCallback onSaveCallback;
 
@@ -36,7 +37,7 @@ public class AddTaskOverlayController {
     private List<CheckBox> userCheckboxes = new ArrayList<>();
 
     public interface OnSaveCallback {
-        void onSave(String projectName, String projectDescription, LocalDate projectDate, List<Integer> userIds);
+        void onSave(String projectName, String projectDescription, LocalDate projectDate, Priority priority, List<Integer> userIds);
     }
 
     public void setStage(Stage stage) {
@@ -50,6 +51,7 @@ public class AddTaskOverlayController {
     @FXML
     public void initialize() {
         loadUsers();
+        loadPriorities();
     }
 
     private void loadUsers() {
@@ -75,14 +77,29 @@ public class AddTaskOverlayController {
         userListVBox.requestLayout();
     }
 
+    private void loadPriorities() {
+        priorityComboBox.getItems().setAll(Priority.values());
+        priorityComboBox.setValue(Priority.Low);
+    }
+
+    public void setTaskData(String taskName, String taskDescription, LocalDate taskDeadline, Set<Integer> userIds) {
+        taskNameField.setText(taskName);
+        taskDescriptionField.setText(taskDescription);
+        taskDeadlinePicker.setValue(taskDeadline);
+
+        for (CheckBox checkBox : userCheckboxes) {
+            checkBox.setSelected(userIds.contains(checkBox.getUserData()));
+        }
+    }
 
     @FXML
     private void saveProject() {
         String taskName = taskNameField.getText();
         String taskDescription = taskDescriptionField.getText();
-        LocalDate taskDate = taskDatePicker.getValue();
+        LocalDate taskDate = taskDeadlinePicker.getValue();
+        Priority priority = priorityComboBox.getValue();
 
-        if (taskName.isEmpty() || taskDescription.isEmpty() || taskDate == null) {
+        if (taskName.isEmpty() || taskDescription.isEmpty() || taskDate == null || priority == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }
@@ -95,7 +112,7 @@ public class AddTaskOverlayController {
         }
 
         if (onSaveCallback != null) {
-            onSaveCallback.onSave(taskName, taskDescription, taskDate, selectedUserIds);
+            onSaveCallback.onSave(taskName, taskDescription, taskDate, priority, selectedUserIds);
         }
 
         if (stage != null) {

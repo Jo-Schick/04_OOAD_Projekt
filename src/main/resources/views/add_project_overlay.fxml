@@ -4,15 +4,33 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
 <VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="de.hsos.ooad.projektmanagement.AddProjectOverlayController" fx:id="overlay" styleClass="overlay">
 
-    <Label text="Add Project"/>
-    <TextField promptText="Name" fx:id="projectNameField"/>
-    <TextArea promptText="Description" fx:id="projectDescriptionField"/>
-    <DatePicker fx:id="projectDatePicker"/>
-    <Label text="Mitarbeiter hinzufügen:"/>
+    <GridPane hgap="10.0" styleClass="project-infos" vgap="5.0">
+        <columnConstraints>
+            <ColumnConstraints/>
+            <ColumnConstraints/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints/>
+            <RowConstraints/>
+        </rowConstraints>
+        <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="projectNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <DatePicker fx:id="projectDeadlinePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+    </GridPane>
+    <Label text="Beschreibung" />
+    <TextArea fx:id="projectDescriptionField"/>
+
+    <Label text="Mitarbeiter hinzufügen"/>
     <VBox fx:id="userListVBox" spacing="5"/>
     <HBox spacing="10">
         <Button text="Abbrechen" onAction="#closeOverlay"/>

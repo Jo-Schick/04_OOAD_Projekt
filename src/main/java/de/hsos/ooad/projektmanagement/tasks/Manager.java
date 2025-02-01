@@ -216,6 +216,10 @@ public class Manager {
         tc.changePriority(id, priority);
    }
 
+    public void changeTaskStatus(int id, Status newStatus) {
+        tc.changeStatus(id, newStatus);
+    }
+
    public Map<Integer, String> getAllUsers() {
        return uc.getAllUsers();
    }

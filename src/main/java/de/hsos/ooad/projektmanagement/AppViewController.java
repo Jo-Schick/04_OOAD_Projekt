@@ -127,7 +127,7 @@ public class AppViewController {
         }
     }
 
-    public void showOverlay() {
+    public void showAddOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
             Parent root = loader.load();
@@ -168,5 +168,4 @@ public class AppViewController {
 
         loadProjectsForCurrentUser();
     }
-
 }

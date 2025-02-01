@@ -11,6 +11,10 @@
     -prio-low: #67CA66;
     -prio-medium: #FF9634;
     -prio-high: #E74443;
+
+    -field-to-do: #67CA667F;
+    -field-in-progress: #FF96347F;
+    -field-done: #E744437F;
 }
 
 .root {
@@ -184,9 +188,14 @@
 
 .btn-add {
     -fx-text-fill: #FFFFFF;
-    -fx-font-size: 10;
-    -fx-font-weight: 800;
-    -fx-padding: 5;
-    -fx-background-color: -btn-add;
+    -fx-background-color: -field;
+    -fx-padding: 0;
+    -fx-background-radius: 5;
+}
+
+.btn-edit {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: -field;
+    -fx-padding: 0;
     -fx-background-radius: 5;
 }
