@@ -11,9 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// TODO Not display current user in list of participant adding
-// TODO Not show the "author" and add him always
-
 public class AddProjectOverlayController {
 
     @FXML
@@ -33,11 +30,6 @@ public class AddProjectOverlayController {
     private final Manager manager = Manager.getInstance();
     private List<CheckBox> userCheckboxes = new ArrayList<>();
 
-    private String currentUser;
-
-    public void setCurrentUser(String currentUser) {
-        this.currentUser = currentUser;
-    }
 
     public interface OnSaveCallback {
         void onSave(String projectName, String projectDescription, LocalDate projectDate, List<Integer> userIds);
@@ -68,7 +60,7 @@ public class AddProjectOverlayController {
         }
 
         users.forEach((id, name) -> {
-            if (!name.equals(currentUser)) {
+            if (!name.equals(manager.getCurrentUser().getName())) {
                 CheckBox checkBox = new CheckBox(name);
                 checkBox.setUserData(id);
                 userCheckboxes.add(checkBox);

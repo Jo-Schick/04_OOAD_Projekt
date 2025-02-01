@@ -11,6 +11,8 @@ public class Manager {
     private TaskController tc = new TaskController();
     private UserController uc = new UserController();
 
+    private User currentUser;
+
     /**
      * @return der Manager als singleton pattern
      */
@@ -215,5 +217,13 @@ public class Manager {
 
    public Map<Integer, String> getAllUsers() {
        return uc.getAllUsers();
+   }
+
+   public User getCurrentUser() {
+       return currentUser;
+   }
+
+   public void setCurrentUser(User newCurrentUser) {
+       currentUser = newCurrentUser;
    }
 }

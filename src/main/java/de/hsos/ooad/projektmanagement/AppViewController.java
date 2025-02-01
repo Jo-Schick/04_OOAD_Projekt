@@ -36,8 +36,6 @@ public class AppViewController {
     @FXML
     private MenuButton userMenu;
 
-    private User currentUser;
-
     @FXML
     public void initialize() {
         loadContentView();
@@ -50,8 +48,8 @@ public class AppViewController {
 
         if (!users.isEmpty()) {
             Map.Entry<Integer, String> firstEntry = users.entrySet().iterator().next();
-            currentUser = manager.getUser(firstEntry.getKey());
-            userMenu.setText(currentUser.getName());
+            manager.setCurrentUser(manager.getUser(firstEntry.getKey()));
+            userMenu.setText(manager.getCurrentUser().getName());
         }
 
         userMenu.getItems().clear();
@@ -65,7 +63,7 @@ public class AppViewController {
     }
 
     private void switchUser(User user) {
-        currentUser = user;
+        manager.setCurrentUser(user);
         userMenu.setText(user.getName());
         loadProjectsForCurrentUser();
     }
@@ -74,35 +72,12 @@ public class AppViewController {
     private void loadProjectsForCurrentUser() {
         projectList.getChildren().clear();
 
-        List<Project> userProjects = manager.getProjectsByUser(currentUser.getId());
+        List<Project> userProjects = manager.getProjectsByUser(manager.getCurrentUser().getId());
         boolean firstProject = true;
 
         for (Project project : userProjects) {
             int projectId = project.getId();
             String projectName = project.getName();
-
-            Label label = new Label(projectName);
-            label.setCursor(Cursor.HAND);
-            projectList.getChildren().add(label);
-
-            label.setOnMouseClicked(event -> onProjectClick(label, projectId));
-
-            if (firstProject) {
-                firstProject = false;
-                setActiveProject(label, projectId);
-            }
-        }
-    }
-
-    private void loadProjects() {
-        projectList.getChildren().clear();
-
-        Map<Integer, String> allProjects = manager.getAllProjects();
-        boolean firstProject = true;
-
-        for (Map.Entry<Integer, String> entry : allProjects.entrySet()) {
-            int projectId = entry.getKey();
-            String projectName = entry.getValue();
 
             Label label = new Label(projectName);
             label.setCursor(Cursor.HAND);
@@ -186,12 +161,12 @@ public class AppViewController {
 
         LocalDate createDate = LocalDate.now();
         int projectId = manager.addProject(projectName, projectDescription, projectDate, createDate);
-
+        manager.assignProject(projectId, manager.getCurrentUser().getId());
         for (Integer userId : userIds) {
             manager.assignProject(projectId, userId);
         }
 
-        loadProjects();
+        loadProjectsForCurrentUser();
     }
 
 }
