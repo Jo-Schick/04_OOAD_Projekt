@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -18,10 +19,14 @@ import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class TaskViewController {
     private Task task;
+
+    private final Manager manager = Manager.getInstance();
 
     @FXML
     private VBox taskView;
@@ -38,25 +43,20 @@ public class TaskViewController {
     @FXML
     private Label taskDateAdded;
 
-    private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
-    //TODO: description field oder description anzeigen beim hovern
+    //TODO: kleines "i" in der unteren rechten Ecke um description beim hovern nicht immer zu haben
     public void initialize() {
-        if (task != null) {
-            taskTitle.setText(task.getTitle());
-            setTaskPrio();
-            setTaskParticipant();
-            taskDateAdded.setText(task.getCreateDate().format(dateFormatter));
-            setContextMenu();
-        }
+        updateTaskView();
     }
 
-    private void setTaskParticipant() {
-        String participants = "";
-        for (int userId : task.getAssignedUsers()) {
-            participants += Manager.getInstance().getUser(userId).getName() + " ";
+    private void setTaskParticipants() {
+        List<String> participantsNames = new ArrayList<>();
+        for (Integer i : task.getAssignedUsers()) {
+            participantsNames.add(manager.getUser(i).getName());
         }
-        taskParticipant.setText(participants);
+
+        taskParticipant.setText(String.join(", ", participantsNames));
     }
 
     private void setTaskPrio() {
@@ -80,9 +80,21 @@ public class TaskViewController {
                 //something went wrong TODO
         }
     }
+
     public void setTask(int taskId) {
-        this.task = Manager.getInstance().getTask(taskId);
-        initialize();
+        this.task = manager.getTask(taskId);
+        updateTaskView();
+    }
+
+    public void updateTaskView() {
+        if (task != null) {
+            taskTitle.setText(task.getTitle());
+            setTaskPrio();
+            setTaskParticipants();
+            taskDateAdded.setText(task.getCreateDate().format(dateFormatter));
+            setContextMenu();
+            setTaskTooltip();
+        }
     }
 
     private void setContextMenu() {
@@ -95,6 +107,20 @@ public class TaskViewController {
         taskView.setOnContextMenuRequested(e ->
                 contextMenu.show(taskView.getScene().getWindow(), e.getScreenX(), e.getScreenY()));
     }
+
+    private void setTaskTooltip() {
+        if (task.getDescription() == null || task.getDescription().isEmpty()) {
+            return;
+        }
+
+        Tooltip tooltip = new Tooltip(task.getDescription());
+        tooltip.setShowDelay(javafx.util.Duration.millis(200));
+        tooltip.setWrapText(true);
+        tooltip.setMaxWidth(300);
+
+        Tooltip.install(taskView, tooltip);
+    }
+
     public void showEditOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_task_overlay.fxml"));
@@ -128,8 +154,8 @@ public class TaskViewController {
         }
 
         task.setTitle(taskName);
-        taskTitle.setText(taskName);
         task.setDescription(taskDescription);
-
+        taskTitle.setText(taskName);
+        setTaskTooltip();
     }
 }
