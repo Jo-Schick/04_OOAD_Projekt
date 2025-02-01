@@ -48,6 +48,22 @@
         </VBox>
         <VBox HBox.hgrow="ALWAYS">
             <HBox styleClass="header" alignment="CENTER_RIGHT">
+                <HBox alignment="CENTER_LEFT" spacing="50">
+                    <Label styleClass="project-name" fx:id="projectName"/>
+                    <Button styleClass="btn-edit" onAction="#showEditOverlay">
+                        <graphic>
+                            <ImageView fitWidth="20" fitHeight="20">
+                                <image>
+                                    <Image url="@../assets/square.and.pencil.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                        <cursor>
+                            <Cursor fx:constant="HAND"/>
+                        </cursor>
+                    </Button>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS" />
                 <MenuButton fx:id="userMenu" mnemonicParsing="false" text="User">
                     <cursor>
                         <Cursor fx:constant="HAND"/>

@@ -32,6 +32,7 @@ public class ContentViewController {
     public Label inProgressCount;
     @FXML
     public Label doneCount;
+    @FXML
     public Label workers;
     private Project project;
     @FXML
@@ -41,21 +42,21 @@ public class ContentViewController {
     @FXML
     private VBox taskDoneList;
     @FXML
-    private Label projectName;
-    @FXML
     private Label dateAdded;
     @FXML
     private Label deadline;
+    @FXML
+    private Label author;
     @FXML
     private Label projectDescription;
 
     public void initialize() {
         if (project != null) {
-            projectName.setText(project.getName());
             projectDescription.setText(project.getDescription());
 
             dateAdded.setText(project.getCreateDate().format(dateFormatter));
             deadline.setText(project.getDeadline().format(dateFormatter));
+            author.setText(project.getAuthor().getName());
 
             List<String> workerNames = new ArrayList<>();
             for (Integer i : project.getAssignedUsers()) {
@@ -193,36 +194,6 @@ public class ContentViewController {
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    public void showEditOverlay() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
-            Parent root = loader.load();
-
-            AddProjectOverlayController overlayController = loader.getController();
-
-            Stage overlayStage = new Stage();
-            overlayController.setStage(overlayStage);
-
-            overlayController.setOnSaveCallback(this::editProject);
-
-            overlayController.setProjectData(project.getName(), project.getDescription(), project.getDeadline(), project.getAssignedUsers());
-
-            overlayStage.initModality(Modality.APPLICATION_MODAL);
-            overlayStage.setTitle("Add Task");
-
-            Scene scene = new Scene(root);
-            overlayStage.setScene(scene);
-
-            overlayStage.showAndWait();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void editProject(String projectName, String projectDescription, LocalDate projectDeadline, List<Integer> userIds) {
-        // TODO Edit project
     }
 
     public void createTask(String taskName, String taskDescription, LocalDate taskDeadline, Priority priority, List<Integer> userIds) {

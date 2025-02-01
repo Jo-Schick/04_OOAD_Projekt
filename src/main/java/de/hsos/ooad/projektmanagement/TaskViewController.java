@@ -37,6 +37,8 @@ public class TaskViewController {
 
     @FXML
     private Label taskPrio;
+    @FXML
+    private Label taskAuthor;
 
     @FXML
     private Label taskParticipant;
@@ -93,6 +95,7 @@ public class TaskViewController {
         if (task != null) {
             taskTitle.setText(task.getTitle());
             setTaskPrio();
+            taskAuthor.setText(task.getAuthor().getName());
             setTaskParticipants();
             taskDeadline.setText(task.getCreateDate().format(dateFormatter));
             setContextMenu();

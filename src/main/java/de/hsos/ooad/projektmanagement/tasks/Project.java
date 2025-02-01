@@ -13,6 +13,7 @@ public class Project {
     private String description;
     private LocalDate deadline;
     private LocalDate createDate;
+    private User author;
     private Set<Integer> assignedUsers = new HashSet<>();
     private HashSet<Integer> tasks = new HashSet<>();
 
@@ -23,12 +24,13 @@ public class Project {
      * @param deadline Deadline des Projektes
      * @param createDate Erstelldatum des Projektes
      */
-    public Project(int id, String name, String description, LocalDate deadline, LocalDate createDate) {
+    public Project(int id, String name, String description, LocalDate deadline, LocalDate createDate, User author) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.deadline = deadline;
         this.createDate = createDate;
+        this.author = author;
     }
 
     /**
@@ -131,5 +133,9 @@ public class Project {
      */
     public Set<Integer> getAssignedUsers() {
         return assignedUsers;
+    }
+
+    public User getAuthor() {
+        return author;
     }
 }

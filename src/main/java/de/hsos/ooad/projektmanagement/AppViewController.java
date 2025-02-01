@@ -28,6 +28,11 @@ public class AppViewController {
     private Label activeLabel;
 
     @FXML
+    private Label projectName;
+
+    private Project activeProject;
+
+    @FXML
     private AnchorPane contentPane;
 
     @FXML
@@ -76,35 +81,38 @@ public class AppViewController {
         boolean firstProject = true;
 
         for (Project project : userProjects) {
-            int projectId = project.getId();
             String projectName = project.getName();
 
             Label label = new Label(projectName);
             label.setCursor(Cursor.HAND);
             projectList.getChildren().add(label);
 
-            label.setOnMouseClicked(event -> onProjectClick(label, projectId));
+            label.setOnMouseClicked(event -> onProjectClick(label, project));
 
             if (firstProject) {
                 firstProject = false;
-                setActiveProject(label, projectId);
+                setActiveProject(label, project);
             }
         }
     }
 
-    private void onProjectClick(Label clickedLabel, int projectId) {
-        setActiveProject(clickedLabel, projectId);
+    private void onProjectClick(Label clickedLabel, Project project) {
+        setActiveProject(clickedLabel, project);
     }
 
-    private void setActiveProject(Label clickedLabel, int projectId) {
+    private void setActiveProject(Label clickedLabel, Project project) {
         if (activeLabel != null) {
             activeLabel.getStyleClass().remove("active-project");
         }
 
         activeLabel = clickedLabel;
         activeLabel.getStyleClass().add("active-project");
+        activeProject = project;
+        projectName.setText(activeProject.getName());
 
-        loadProjectContent(projectId);
+        if (contentController != null && activeProject != null) {
+            loadProjectContent(activeProject.getId());
+        }
     }
 
     private void loadContentView() {
@@ -151,6 +159,54 @@ public class AppViewController {
         }
     }
 
+    public void showEditOverlay() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
+            Parent root = loader.load();
+
+            AddProjectOverlayController overlayController = loader.getController();
+
+            Stage overlayStage = new Stage();
+            overlayController.setStage(overlayStage);
+
+            overlayController.setOnSaveCallback(this::editProject);
+
+            overlayController.setProjectData(activeProject.getName(), activeProject.getDescription(), activeProject.getDeadline(), activeProject.getAssignedUsers());
+
+            overlayStage.initModality(Modality.APPLICATION_MODAL);
+            overlayStage.setTitle("Add Task");
+
+            Scene scene = new Scene(root);
+            overlayStage.setScene(scene);
+
+            overlayStage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void editProject(String projectName, String projectDescription, LocalDate projectDeadline, List<Integer> userIds) {
+        if (projectName == null || projectName.isEmpty() ||
+                projectDescription == null || projectDescription.isEmpty() ||
+                projectDeadline == null) {
+            System.out.println("Bitte alle Felder ausfüllen!");
+            return;
+        }
+
+        Project project = activeProject;
+        project.setName(projectName);
+        project.setDescription(projectDescription);
+        project.setDeadline(projectDeadline);
+
+        project.getAssignedUsers().clear();
+        for (Integer userId : userIds) {
+            manager.assignProject(project.getId(), userId);
+        }
+
+        activeLabel.setText(projectName);
+        loadProjectsForCurrentUser();
+    }
+
     public void createProject(String projectName, String projectDescription, LocalDate projectDeadline, List<Integer> userIds) {
         if (projectName == null || projectName.isEmpty() ||
                 projectDescription == null || projectDescription.isEmpty() ||
@@ -160,8 +216,7 @@ public class AppViewController {
         }
 
         LocalDate createDate = LocalDate.now();
-        int projectId = manager.addProject(projectName, projectDescription, projectDeadline, createDate);
-        manager.assignProject(projectId, manager.getCurrentUser().getId());
+        int projectId = manager.addProject(projectName, projectDescription, projectDeadline, createDate, manager.getCurrentUser());
         for (Integer userId : userIds) {
             manager.assignProject(projectId, userId);
         }

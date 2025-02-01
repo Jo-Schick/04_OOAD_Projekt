@@ -11,21 +11,6 @@
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="de.hsos.ooad.projektmanagement.ContentViewController">
     <VBox styleClass="content" >
-        <HBox alignment="CENTER_LEFT" spacing="50">
-        <Label styleClass="project-name" fx:id="projectName"/>
-        <Button styleClass="btn-edit" onAction="#showEditOverlay">
-            <graphic>
-                <ImageView fitWidth="20" fitHeight="20">
-                    <image>
-                        <Image url="@../assets/square.and.pencil.png"/>
-                    </image>
-                </ImageView>
-            </graphic>
-            <cursor>
-                <Cursor fx:constant="HAND"/>
-            </cursor>
-        </Button>
-        </HBox>
         <HBox styleClass="project-infos">
             <GridPane hgap="20.0" vgap="10.0">
                 <columnConstraints>
@@ -45,8 +30,10 @@
                 <Label fx:id="dateAdded" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
                 <Label styleClass="project-info-label" text="Deadline:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                 <Label fx:id="deadline" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                <Label styleClass="project-info-label" text="Mitarbeiter:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                <Label fx:id="workers" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label styleClass="project-info-label" text="Ersteller:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="author" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label styleClass="project-info-label" text="Mitarbeiter:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label fx:id="workers" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
             </GridPane>
             <VBox HBox.hgrow="ALWAYS">
                 <styleClass>

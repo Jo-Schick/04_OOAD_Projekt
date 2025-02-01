@@ -29,8 +29,8 @@ public class Manager {
      * @param deadline Deadline des Projektes
      * @param createDate Datum an dem das Projekt erstellt wird
      */
-    public int addProject(String name, String description, LocalDate deadline, LocalDate createDate) {
-        return pc.add(new Project(pc.getCounter(), name, description, deadline, createDate));
+    public int addProject(String name, String description, LocalDate deadline, LocalDate createDate, User author) {
+        return pc.add(new Project(pc.getCounter(), name, description, deadline, createDate, author));
     }
 
     /**
@@ -185,7 +185,7 @@ public class Manager {
         ArrayList<Project> projects = new ArrayList<>();
         for (Map.Entry<Integer, String> entry : pc.getAllProjects().entrySet()) {
             Project project = pc.get(entry.getKey());
-            if (project.getAssignedUsers().contains(userId)) {
+            if (project.getAssignedUsers().contains(userId) || project.getAuthor().getId() == userId) {
                 projects.add(project);
             }
         }
