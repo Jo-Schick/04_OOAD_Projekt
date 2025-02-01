@@ -1,6 +1,8 @@
 package de.hsos.ooad.projektmanagement;
 
 import de.hsos.ooad.projektmanagement.tasks.Manager;
+import de.hsos.ooad.projektmanagement.tasks.Project;
+import de.hsos.ooad.projektmanagement.tasks.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
@@ -34,53 +36,50 @@ public class AppViewController {
     @FXML
     private MenuButton userMenu;
 
-    private String currentUser;
+    private User currentUser;
 
     @FXML
     public void initialize() {
         loadContentView();
         loadUsers();
-        loadProjects();
+        loadProjectsForCurrentUser();
     }
 
-    /**
-     * Lädt die Benutzerliste aus dem Manager und setzt den ersten Benutzer als Standard.
-     */
     private void loadUsers() {
         Map<Integer, String> users = manager.getAllUsers();
 
         if (!users.isEmpty()) {
             Map.Entry<Integer, String> firstEntry = users.entrySet().iterator().next();
-            currentUser = firstEntry.getValue();  // Ersten Benutzer als Standard setzen
-            userMenu.setText(currentUser);
+            currentUser = manager.getUser(firstEntry.getKey());
+            userMenu.setText(currentUser.getName());
         }
 
         userMenu.getItems().clear();
 
         for (Map.Entry<Integer, String> entry : users.entrySet()) {
-            String user = entry.getValue();
-            MenuItem item = new MenuItem(user);
+            User user = manager.getUser(entry.getKey());
+            MenuItem item = new MenuItem(user.getName());
             item.setOnAction(event -> switchUser(user));
             userMenu.getItems().add(item);
         }
     }
 
-    private void switchUser(String user) {
+    private void switchUser(User user) {
         currentUser = user;
-        userMenu.setText(user);
-        //loadProjectsForCurrentUser();
+        userMenu.setText(user.getName());
+        loadProjectsForCurrentUser();
     }
 
-    /*
+
     private void loadProjectsForCurrentUser() {
         projectList.getChildren().clear();
 
-        Map<Integer, String> userProjects = manager.getProjectsByUser(currentUser);
+        List<Project> userProjects = manager.getProjectsByUser(currentUser.getId());
         boolean firstProject = true;
 
-        for (Map.Entry<Integer, String> entry : userProjects.entrySet()) {
-            int projectId = entry.getKey();
-            String projectName = entry.getValue();
+        for (Project project : userProjects) {
+            int projectId = project.getId();
+            String projectName = project.getName();
 
             Label label = new Label(projectName);
             label.setCursor(Cursor.HAND);
@@ -94,11 +93,7 @@ public class AppViewController {
             }
         }
     }
-    */
 
-    /**
-     * Lädt die Projektliste aus dem Manager und zeigt sie in der UI an.
-     */
     private void loadProjects() {
         projectList.getChildren().clear();
 
@@ -137,9 +132,6 @@ public class AppViewController {
         loadProjectContent(projectId);
     }
 
-    /**
-     * Lädt die Haupt-Content-View in das contentPane.
-     */
     private void loadContentView() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/content_view.fxml"));
@@ -160,9 +152,6 @@ public class AppViewController {
         }
     }
 
-    /**
-     * Zeigt das Overlay zum Erstellen eines neuen Projekts.
-     */
     public void showOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
@@ -187,9 +176,6 @@ public class AppViewController {
         }
     }
 
-    /**
-     * Erstellt ein neues Projekt und aktualisiert die UI.
-     */
     public void createProject(String projectName, String projectDescription, LocalDate projectDate, List<Integer> userIds) {
         if (projectName == null || projectName.isEmpty() ||
                 projectDescription == null || projectDescription.isEmpty() ||
@@ -201,7 +187,6 @@ public class AppViewController {
         LocalDate createDate = LocalDate.now();
         int projectId = manager.addProject(projectName, projectDescription, projectDate, createDate);
 
-        // Benutzer dem Projekt zuweisen
         for (Integer userId : userIds) {
             manager.assignProject(projectId, userId);
         }

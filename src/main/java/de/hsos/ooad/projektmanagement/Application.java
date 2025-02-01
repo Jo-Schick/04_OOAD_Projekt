@@ -36,7 +36,8 @@ public class Application extends javafx.application.Application {
         manager.addProject("Projekt 1", "", LocalDate.of(2025, 10, 5), LocalDate.now());
         manager.addProject("Projekt 2", "", LocalDate.of(2025, 10, 5), LocalDate.now());
 
-        manager.assignProject(0, 1);
+        manager.assignProject(0, 0);
+        manager.assignProject(0, 3);
 
         manager.addTask("Mach fertig", "Test", LocalDate.of(2025, 10, 5), LocalDate.of(2012, 1, 25), Status.TO_DO, 0, manager.getUser(0), Priority.Low);
         manager.addTask("Neue Aufgabe", "Test", LocalDate.of(2025, 10, 5), LocalDate.of(2025, 1, 25), Status.TO_DO, 0, manager.getUser(0), Priority.Low);

@@ -34,7 +34,7 @@ public class AddTaskOverlayController {
         this.onSaveCallback = onSaveCallback;
     }
 
-    //TODO: priority selection
+    //TODO: Add priority selection and participants
     @FXML
     private void saveTask() {
         String taskName = taskNameField.getText();

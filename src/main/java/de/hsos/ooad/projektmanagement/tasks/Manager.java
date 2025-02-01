@@ -162,8 +162,8 @@ public class Manager {
    }
 
     /**
-     * @param projectId id des tasks
-     * @return alle Users des Tasks
+     * @param projectId id des Projekts
+     * @return alle Users des Projekts
      */
     public List<User> getUsersByProject(int projectId) {
         ArrayList<User> users = new ArrayList<>();
@@ -175,16 +175,31 @@ public class Manager {
     }
 
     /**
-     * @param projectId id des Tasks
-     * @param userId id des users der dem Task zugewiesen werden soll
+     * @param userId id des Projekts
+     * @return alle Users des Projekts
+     */
+    public List<Project> getProjectsByUser(int userId) {
+        ArrayList<Project> projects = new ArrayList<>();
+        for (Map.Entry<Integer, String> entry : pc.getAllProjects().entrySet()) {
+            Project project = pc.get(entry.getKey());
+            if (project.getAssignedUsers().contains(userId)) {
+                projects.add(project);
+            }
+        }
+        return projects;
+    }
+
+    /**
+     * @param projectId id des Projekts
+     * @param userId id des users der dem Projekt zugewiesen werden soll
      */
     public void assignProject(int projectId, int userId) {
         pc.assignUser(projectId, userId);
     }
 
     /**
-     * @param projectId id des Tasks
-     * @param userId id des users der nicht mehr zu dem Task zugewiesen sein soll
+     * @param projectId id des Projekts
+     * @param userId id des users der nicht mehr zu dem Projekt zugewiesen sein soll
      */
     public void unassignProject(int projectId, int userId) {
         pc.unassignUser(projectId, userId);

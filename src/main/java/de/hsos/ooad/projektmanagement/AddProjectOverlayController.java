@@ -11,6 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+// TODO Not display current user in list of participant adding
+// TODO Not show the "author" and add him always
+
 public class AddProjectOverlayController {
 
     @FXML
@@ -48,31 +51,24 @@ public class AddProjectOverlayController {
         this.onSaveCallback = onSaveCallback;
     }
 
-    /**
-     * Automatisch aufgerufen, wenn die FXML geladen wird.
-     */
     @FXML
     public void initialize() {
         loadUsers();
     }
 
-    /**
-     * Lädt alle Benutzer aus dem Manager und zeigt sie mit Checkboxes an.
-     * Der eigene Benutzer wird nicht angezeigt.
-     */
     private void loadUsers() {
         userListVBox.getChildren().clear();
-        userCheckboxes.clear(); // Sicherstellen, dass die Liste geleert wird
+        userCheckboxes.clear();
 
         Map<Integer, String> users = manager.getAllUsers();
-        System.out.println("Lade Benutzer: " + users); // Debug-Ausgabe
+        System.out.println("Lade Benutzer: " + users);
 
         if (users.isEmpty()) {
             System.out.println("Keine Benutzer gefunden!");
         }
 
         users.forEach((id, name) -> {
-            if (!name.equals(currentUser)) { // Aktuellen Benutzer ausblenden
+            if (!name.equals(currentUser)) {
                 CheckBox checkBox = new CheckBox(name);
                 checkBox.setUserData(id);
                 userCheckboxes.add(checkBox);
@@ -80,7 +76,7 @@ public class AddProjectOverlayController {
             }
         });
 
-        userListVBox.requestLayout(); // UI-Refresh
+        userListVBox.requestLayout();
     }
 
     @FXML
