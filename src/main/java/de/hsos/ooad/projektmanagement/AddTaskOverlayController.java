@@ -2,6 +2,7 @@ package de.hsos.ooad.projektmanagement;
 
 import de.hsos.ooad.projektmanagement.tasks.Manager;
 import de.hsos.ooad.projektmanagement.tasks.Priority;
+import de.hsos.ooad.projektmanagement.tasks.Project;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -34,6 +35,8 @@ public class AddTaskOverlayController {
     @FXML
     private VBox userListVBox;
 
+    private Project activeProject;
+
     private List<CheckBox> userCheckboxes = new ArrayList<>();
 
     public interface OnSaveCallback {
@@ -50,7 +53,6 @@ public class AddTaskOverlayController {
 
     @FXML
     public void initialize() {
-        loadUsers();
         loadPriorities();
     }
 
@@ -66,7 +68,7 @@ public class AddTaskOverlayController {
         }
 
         users.forEach((id, name) -> {
-            if (!name.equals(manager.getCurrentUser().getName())) {
+            if (!name.equals(manager.getCurrentUser().getName()) && activeProject.getAssignedUsers().contains(id)) {
                 CheckBox checkBox = new CheckBox(name);
                 checkBox.setUserData(id);
                 userCheckboxes.add(checkBox);
@@ -80,6 +82,11 @@ public class AddTaskOverlayController {
     private void loadPriorities() {
         priorityComboBox.getItems().setAll(Priority.values());
         priorityComboBox.setValue(Priority.Low);
+    }
+
+    public void setProject(Project project) {
+        this.activeProject = project;
+        loadUsers();
     }
 
     public void setTaskData(String taskName, String taskDescription, LocalDate taskDeadline, Set<Integer> userIds) {

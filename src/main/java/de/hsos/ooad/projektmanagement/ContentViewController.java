@@ -34,7 +34,7 @@ public class ContentViewController {
     public Label doneCount;
     @FXML
     public Label workers;
-    private Project project;
+    private Project activeProject;
     @FXML
     private VBox taskToDoList;
     @FXML
@@ -51,15 +51,15 @@ public class ContentViewController {
     private Label projectDescription;
 
     public void initialize() {
-        if (project != null) {
-            projectDescription.setText(project.getDescription());
+        if (activeProject != null) {
+            projectDescription.setText(activeProject.getDescription());
 
-            dateAdded.setText(project.getCreateDate().format(dateFormatter));
-            deadline.setText(project.getDeadline().format(dateFormatter));
-            author.setText(project.getAuthor().getName());
+            dateAdded.setText(activeProject.getCreateDate().format(dateFormatter));
+            deadline.setText(activeProject.getDeadline().format(dateFormatter));
+            author.setText(activeProject.getAuthor().getName());
 
             List<String> workerNames = new ArrayList<>();
-            for (Integer i : project.getAssignedUsers()) {
+            for (Integer i : activeProject.getAssignedUsers()) {
                 workerNames.add(manager.getUser(i).getName());
             }
 
@@ -137,7 +137,7 @@ public class ContentViewController {
         taskInProgressList.getChildren().clear();
         taskDoneList.getChildren().clear();
 
-        for (int taskId : project.getTasks()) {
+        for (int taskId : activeProject.getTasks()) {
             loadTaskView(taskId);
         }
     }
@@ -167,8 +167,8 @@ public class ContentViewController {
         statusList.getChildren().add(taskRoot);
     }
 
-    public void setProject(int projectId) {
-        this.project = Manager.getInstance().getProject(projectId);
+    public void setActiveProject(int projectId) {
+        this.activeProject = manager.getProject(projectId);
         initialize();
     }
 
@@ -181,6 +181,7 @@ public class ContentViewController {
 
             Stage overlayStage = new Stage();
             overlayController.setStage(overlayStage);
+            overlayController.setProject(activeProject);
 
             overlayController.setOnSaveCallback(this::createTask);
 
@@ -203,7 +204,7 @@ public class ContentViewController {
         }
 
         LocalDate createDate = LocalDate.now();
-        int taskId = manager.addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), manager.getCurrentUser(), priority);
+        int taskId = manager.addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, activeProject.getId(), manager.getCurrentUser(), priority);
         for (Integer userId : userIds) {
             manager.assignTask(taskId, userId);
         }

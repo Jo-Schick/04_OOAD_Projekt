@@ -50,7 +50,7 @@
             <HBox styleClass="header" alignment="CENTER_RIGHT">
                 <HBox alignment="CENTER_LEFT" spacing="50">
                     <Label styleClass="project-name" fx:id="projectName"/>
-                    <Button styleClass="btn-edit" onAction="#showEditOverlay">
+                    <Button fx:id="btnEdit" styleClass="btn-edit" onAction="#showEditOverlay">
                         <graphic>
                             <ImageView fitWidth="20" fitHeight="20">
                                 <image>

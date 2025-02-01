@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
@@ -40,6 +41,9 @@ public class AppViewController {
 
     @FXML
     private MenuButton userMenu;
+
+    @FXML
+    private Button btnEdit;
 
     @FXML
     public void initialize() {
@@ -113,6 +117,13 @@ public class AppViewController {
         if (contentController != null && activeProject != null) {
             loadProjectContent(activeProject.getId());
         }
+
+
+        if(manager.getCurrentUser() != activeProject.getAuthor()) {
+            btnEdit.setVisible(false);
+        } else {
+            btnEdit.setVisible(true);
+        }
     }
 
     private void loadContentView() {
@@ -131,10 +142,11 @@ public class AppViewController {
 
     private void loadProjectContent(int projectId) {
         if (contentController != null) {
-            contentController.setProject(projectId);
+            contentController.setActiveProject(projectId);
         }
     }
 
+    @FXML
     public void showAddOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
