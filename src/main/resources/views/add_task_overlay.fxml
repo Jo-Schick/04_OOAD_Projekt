@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.*?>
 
 
+<?import javafx.geometry.Insets?>
 <VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="de.hsos.ooad.projektmanagement.AddTaskOverlayController" fx:id="overlay" styleClass="overlay">
@@ -24,12 +25,13 @@
         <TextField fx:id="taskNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
         <Label text="Priorität" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <ComboBox fx:id="priorityComboBox" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <VBox fx:id="priorityVBox" GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="5"/>
 
         <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="2" />
         <DatePicker fx:id="taskDeadlinePicker" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
     </GridPane>
+
     <Label text="Beschreibung" />
     <TextArea fx:id="taskDescriptionField"/>
 

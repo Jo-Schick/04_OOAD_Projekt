@@ -81,8 +81,6 @@ public class TaskViewController {
                 taskPrio.getStyleClass().clear();
                 taskPrio.getStyleClass().add("prio-high");
                 break;
-            default:
-                //something went wrong TODO
         }
     }
 
@@ -100,7 +98,16 @@ public class TaskViewController {
             taskDeadline.setText(task.getCreateDate().format(dateFormatter));
             setContextMenu();
             setTaskTooltip();
+            setDoubleClickListener();
         }
+    }
+
+    public void setDoubleClickListener() {
+        taskView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                showEditOverlay();
+            }
+        });
     }
 
     private void setContextMenu() {
@@ -109,7 +116,6 @@ public class TaskViewController {
         edit_menuItem.setOnAction(e -> showEditOverlay());
         contextMenu.getItems().add(edit_menuItem);
 
-        //https://stackoverflow.com/questions/48654408/how-do-i-set-a-context-menu-around-a-whole-object  probably not needed?
         taskView.setOnContextMenuRequested(e ->
                 contextMenu.show(taskView.getScene().getWindow(), e.getScreenX(), e.getScreenY()));
     }
@@ -139,7 +145,7 @@ public class TaskViewController {
 
             overlayController.setOnSaveCallback(this::editTask);
 
-            overlayController.setTaskData(task.getTitle(), task.getDescription(), task.getDeadline(), task.getAssignedUsers());
+            overlayController.setTaskData(task.getTitle(), task.getDescription(), task.getDeadline(), task.getAssignedUsers(), task.getPriority());
 
             overlayStage.initModality(Modality.APPLICATION_MODAL);
             overlayStage.setTitle("Edit Task");

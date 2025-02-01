@@ -15,18 +15,16 @@ import java.util.Map;
 import java.util.Set;
 
 public class AddTaskOverlayController {
-
     @FXML
     private TextField taskNameField;
-
     @FXML
     private TextArea taskDescriptionField;
-
     @FXML
     private DatePicker taskDeadlinePicker;
-
     @FXML
-    private ComboBox<Priority> priorityComboBox;
+    private VBox priorityVBox;
+    private final ToggleGroup priorityToggleGroup = new ToggleGroup();
+    private final List<RadioButton> priorityButtons = new ArrayList<>();
     private Stage stage;
     private OnSaveCallback onSaveCallback;
 
@@ -37,7 +35,7 @@ public class AddTaskOverlayController {
 
     private Project activeProject;
 
-    private List<CheckBox> userCheckboxes = new ArrayList<>();
+    private final List<CheckBox> userCheckboxes = new ArrayList<>();
 
     public interface OnSaveCallback {
         void onSave(String projectName, String projectDescription, LocalDate projectDate, Priority priority, List<Integer> userIds);
@@ -80,8 +78,20 @@ public class AddTaskOverlayController {
     }
 
     private void loadPriorities() {
-        priorityComboBox.getItems().setAll(Priority.values());
-        priorityComboBox.setValue(Priority.Low);
+        priorityVBox.getChildren().clear();
+        priorityButtons.clear();
+
+        for (Priority priority : Priority.values()) {
+            RadioButton button = new RadioButton(priority.name());
+            button.setToggleGroup(priorityToggleGroup);
+            button.setUserData(priority);
+            priorityVBox.getChildren().add(button);
+            priorityButtons.add(button);
+        }
+
+        if (!priorityButtons.isEmpty()) {
+            priorityButtons.get(0).setSelected(true);
+        }
     }
 
     public void setProject(Project project) {
@@ -89,25 +99,40 @@ public class AddTaskOverlayController {
         loadUsers();
     }
 
-    public void setTaskData(String taskName, String taskDescription, LocalDate taskDeadline, Set<Integer> userIds) {
+    public void setTaskData(String taskName, String taskDescription, LocalDate taskDeadline, Set<Integer> userIds, Priority priority) {
         taskNameField.setText(taskName);
         taskDescriptionField.setText(taskDescription);
         taskDeadlinePicker.setValue(taskDeadline);
+
+        for (RadioButton button : priorityButtons) {
+            if (button.getUserData() == priority) {
+                button.setSelected(true);
+                break;
+            }
+        }
 
         for (CheckBox checkBox : userCheckboxes) {
             checkBox.setSelected(userIds.contains(checkBox.getUserData()));
         }
     }
 
+
     @FXML
     private void saveProject() {
         String taskName = taskNameField.getText();
         String taskDescription = taskDescriptionField.getText();
         LocalDate taskDate = taskDeadlinePicker.getValue();
-        Priority priority = priorityComboBox.getValue();
 
-        if (taskName.isEmpty() || taskDescription.isEmpty() || taskDate == null || priority == null) {
+        if (taskName.isEmpty() || taskDescription.isEmpty() || taskDate == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
+            return;
+        }
+
+        RadioButton selectedRadio = (RadioButton) priorityToggleGroup.getSelectedToggle();
+        Priority priority = selectedRadio != null ? (Priority) selectedRadio.getUserData() : null;
+
+        if (priority == null) {
+            System.out.println("Bitte eine Priorität auswählen!");
             return;
         }
 

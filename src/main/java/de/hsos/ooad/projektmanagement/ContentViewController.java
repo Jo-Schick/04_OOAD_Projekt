@@ -26,14 +26,17 @@ public class ContentViewController {
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     private final Manager manager = Manager.getInstance();
+    private int _taskCount;
+    private int _inProgressCount;
+    private int _doneCount;
     @FXML
-    public Label taskCount;
+    private Label taskCount;
     @FXML
-    public Label inProgressCount;
+    private Label inProgressCount;
     @FXML
-    public Label doneCount;
+    private Label doneCount;
     @FXML
-    public Label workers;
+    private Label workers;
     private Project activeProject;
     @FXML
     private VBox taskToDoList;
@@ -66,7 +69,7 @@ public class ContentViewController {
             workers.setText(String.join(", ", workerNames));
 
             setupDragAndDrop();
-            loadTaskList();
+            updateTaskList();
         }
     }
 
@@ -97,7 +100,7 @@ public class ContentViewController {
                 Task task = manager.getTask(taskId);
                 if (task != null && task.getStatus() != status) {
                     manager.changeTaskStatus(taskId, status);
-                    loadTaskList();
+                    updateTaskList();
                     event.setDropCompleted(true);
                 } else {
                     event.setDropCompleted(false);
@@ -132,7 +135,11 @@ public class ContentViewController {
         });
     }
 
-    private void loadTaskList() {
+    private void updateTaskList() {
+        _taskCount = 0;
+        _inProgressCount = 0;
+        _doneCount = 0;
+
         taskToDoList.getChildren().clear();
         taskInProgressList.getChildren().clear();
         taskDoneList.getChildren().clear();
@@ -140,6 +147,9 @@ public class ContentViewController {
         for (int taskId : activeProject.getTasks()) {
             loadTaskView(taskId);
         }
+        taskCount.setText(String.valueOf(_taskCount));
+        inProgressCount.setText(String.valueOf(_inProgressCount));
+        doneCount.setText(String.valueOf(_doneCount));
     }
 
     private void loadTaskView(int taskId) {
@@ -153,9 +163,20 @@ public class ContentViewController {
 
             Task task = Manager.getInstance().getTask(taskId);
             switch (task.getStatus()) {
-                case TO_DO -> addToStatusList(taskToDoList, taskRoot);
-                case WORK_IN_PROGRESS -> addToStatusList(taskInProgressList, taskRoot);
-                case DONE -> addToStatusList(taskDoneList, taskRoot);
+                case TO_DO:
+                    addToStatusList(taskToDoList, taskRoot);
+                    _taskCount++;
+                    break;
+                case WORK_IN_PROGRESS:
+                    addToStatusList(taskInProgressList, taskRoot);
+                    _taskCount++;
+                    _inProgressCount++;
+                    break;
+                case DONE:
+                    addToStatusList(taskDoneList, taskRoot);
+                    _taskCount++;
+                    _doneCount++;
+                    break;
             }
 
         } catch (IOException e) {
@@ -208,6 +229,6 @@ public class ContentViewController {
         for (Integer userId : userIds) {
             manager.assignTask(taskId, userId);
         }
-        loadTaskList();
+        updateTaskList();
     }
 }

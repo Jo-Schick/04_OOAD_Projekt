@@ -28,10 +28,13 @@
                 </styleClass>
                 <Label styleClass="project-info-label" text="Hinzugefügt:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                 <Label fx:id="dateAdded" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
                 <Label styleClass="project-info-label" text="Deadline:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                 <Label fx:id="deadline" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
                 <Label styleClass="project-info-label" text="Ersteller:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                 <Label fx:id="author" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
                 <Label styleClass="project-info-label" text="Mitarbeiter:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                 <Label fx:id="workers" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
             </GridPane>

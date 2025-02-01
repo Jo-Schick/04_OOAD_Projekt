@@ -16,7 +16,7 @@
     <HBox styleClass="task-header">
         <Label fx:id="taskTitle" styleClass="task-title" text="Mach fertig"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Label fx:id="taskPrio" styleClass="prio-low" text="Medium">
+        <Label fx:id="taskPrio">
             <cursor>
                 <Cursor fx:constant="HAND"/>
             </cursor>
@@ -36,21 +36,13 @@
             <RowConstraints/>
             <RowConstraints/>
         </rowConstraints>
-        <Label styleClass="task-author-label"
-               text="Ersteller:" GridPane.columnIndex="0"
-               GridPane.rowIndex="0"/>
-        <Label fx:id="taskAuthor" styleClass="task-author" text="Lia"
-               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label styleClass="task-author-label" text="Ersteller:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="taskAuthor" styleClass="task-author" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-        <Label styleClass="task-participant-label"
-               text="Mitarbeiter:" GridPane.columnIndex="0"
-               GridPane.rowIndex="1"/>
-        <Label fx:id="taskParticipant" styleClass="task-participant" text="Lia"
-               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label styleClass="task-participant-label" text="Mitarbeiter:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="taskParticipant" styleClass="task-participant" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-        <Label styleClass="task-deadline-label" text="Deadline:"
-               GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-        <Label fx:id="taskDeadline" styleClass="task-deadline" text="02.02.2025"
-               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label styleClass="task-deadline-label" text="Deadline:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="taskDeadline" styleClass="task-deadline" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     </GridPane>
 </VBox>

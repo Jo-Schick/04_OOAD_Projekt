@@ -5,5 +5,5 @@ module de.hsos.ooad.projektmanagement {
     opens de.hsos.ooad.projektmanagement to javafx.fxml;
     opens views to javafx.fxml;
     opens styles to javafx.fxml;
-    exports de.hsos.ooad.projektmanagement;
+    exports de.hsos.ooad.projektmanagement.tasks;
 }
