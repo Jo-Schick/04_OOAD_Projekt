@@ -13,12 +13,17 @@
     <cursor>
         <Cursor fx:constant="OPEN_HAND"/>
     </cursor>
-    <HBox>
+    <HBox styleClass="task-header">
         <Label fx:id="taskTitle" styleClass="task-title" text="Mach fertig"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Label fx:id="taskPrio" styleClass="prio-low" text="Medium">
             <cursor>
                 <Cursor fx:constant="HAND"/>
+            </cursor>
+        </Label>
+        <Label fx:id="taskDescription" styleClass="task-description" text="i">
+            <cursor>
+                <Cursor fx:constant="DISAPPEAR"/>
             </cursor>
         </Label>
     </HBox>
@@ -31,14 +36,21 @@
             <RowConstraints/>
             <RowConstraints/>
         </rowConstraints>
-        <Label styleClass="task-participant-label"
-               text="Participant:" GridPane.columnIndex="0"
+        <Label styleClass="task-author-label"
+               text="Ersteller:" GridPane.columnIndex="0"
                GridPane.rowIndex="0"/>
-        <Label fx:id="taskParticipant" styleClass="task-participant" text="Lia"
+        <Label fx:id="taskAuthor" styleClass="task-author" text="Lia"
                GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-        <Label styleClass="task-added-label" text="Date added:"
-               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-        <Label fx:id="taskDateAdded" styleClass="task-added" text="02.02.2025"
+
+        <Label styleClass="task-participant-label"
+               text="Mitarbeiter:" GridPane.columnIndex="0"
+               GridPane.rowIndex="1"/>
+        <Label fx:id="taskParticipant" styleClass="task-participant" text="Lia"
                GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label styleClass="task-deadline-label" text="Deadline:"
+               GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="taskDeadline" styleClass="task-deadline" text="02.02.2025"
+               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     </GridPane>
 </VBox>

@@ -126,16 +126,17 @@ public class ContentViewController {
         }
     }
 
-    public void createTask(String taskName, String taskDescription, LocalDate taskDate) {
-        if (taskName == null || taskName.isEmpty() || taskDescription == null || taskDescription.isEmpty() || taskDate == null) {
+    public void createTask(String taskName, String taskDescription, LocalDate taskDeadline, List<Integer> userIds) {
+        if (taskName == null || taskName.isEmpty() || taskDescription == null || taskDescription.isEmpty() || taskDeadline == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }
 
-        LocalDate taskDeadline = taskDate;
         LocalDate createDate = LocalDate.now();
-
-        Manager.getInstance().addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), new User(7, "yes", "no"), Priority.Low);
+        int taskId = manager.addTask(taskName, taskDescription, taskDeadline, createDate, Status.TO_DO, project.getId(), manager.getCurrentUser(), Priority.Low);
+        for (Integer userId : userIds) {
+            manager.assignTask(taskId, userId);
+        }
         loadTaskList();
     }
 }

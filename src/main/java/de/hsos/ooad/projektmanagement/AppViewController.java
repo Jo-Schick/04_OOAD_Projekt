@@ -151,16 +151,16 @@ public class AppViewController {
         }
     }
 
-    public void createProject(String projectName, String projectDescription, LocalDate projectDate, List<Integer> userIds) {
+    public void createProject(String projectName, String projectDescription, LocalDate projectDeadline, List<Integer> userIds) {
         if (projectName == null || projectName.isEmpty() ||
                 projectDescription == null || projectDescription.isEmpty() ||
-                projectDate == null) {
+                projectDeadline == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }
 
         LocalDate createDate = LocalDate.now();
-        int projectId = manager.addProject(projectName, projectDescription, projectDate, createDate);
+        int projectId = manager.addProject(projectName, projectDescription, projectDeadline, createDate);
         manager.assignProject(projectId, manager.getCurrentUser().getId());
         for (Integer userId : userIds) {
             manager.assignProject(projectId, userId);

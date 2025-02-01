@@ -74,11 +74,12 @@ public class Manager {
      * @param author Author des Tasks
      * @param priority Priorität des Tasks
      */
-    public void addTask(String title, String description, LocalDate deadline, LocalDate createDate, Status status, int projectId, User author, Priority priority) {
+    public int addTask(String title, String description, LocalDate deadline, LocalDate createDate, Status status, int projectId, User author, Priority priority) {
 
         int taskId = tc.getCounter();
         tc.add(new Task(taskId, title, description, deadline, createDate, status, author, priority));
         pc.addTask(projectId, taskId);
+        return taskId;
     }
 
     /**

@@ -41,11 +41,13 @@ public class TaskViewController {
     private Label taskParticipant;
 
     @FXML
-    private Label taskDateAdded;
+    private Label taskDeadline;
+
+    @FXML
+    private Label taskDescription;
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
-    //TODO: kleines "i" in der unteren rechten Ecke um description beim hovern nicht immer zu haben
     public void initialize() {
         updateTaskView();
     }
@@ -91,7 +93,7 @@ public class TaskViewController {
             taskTitle.setText(task.getTitle());
             setTaskPrio();
             setTaskParticipants();
-            taskDateAdded.setText(task.getCreateDate().format(dateFormatter));
+            taskDeadline.setText(task.getCreateDate().format(dateFormatter));
             setContextMenu();
             setTaskTooltip();
         }
@@ -118,7 +120,7 @@ public class TaskViewController {
         tooltip.setWrapText(true);
         tooltip.setMaxWidth(300);
 
-        Tooltip.install(taskView, tooltip);
+        Tooltip.install(taskDescription, tooltip);
     }
 
     public void showEditOverlay() {
@@ -145,7 +147,7 @@ public class TaskViewController {
         }
     }
 
-    public void editTask(String taskName, String taskDescription, LocalDate taskDate) {
+    public void editTask(String taskName, String taskDescription, LocalDate taskDate, List<Integer> userIds) {
         if (taskName == null || taskName.isEmpty() ||
                 taskDescription == null || taskDescription.isEmpty() ||
                 taskDate == null) {

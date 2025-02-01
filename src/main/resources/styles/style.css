@@ -6,6 +6,7 @@
     -task: #E0E4EB;
 
     -btn-add: #68CB65;
+    -description: #669911;
 
     -prio-low: #67CA66;
     -prio-medium: #FF9634;
@@ -123,6 +124,10 @@
     -fx-spacing: 10;
 }
 
+.task-header {
+    -fx-spacing: 10;
+}
+
 .task-title {
     -fx-font-weight: 700;
 }
@@ -131,14 +136,23 @@
     -fx-spacing: 5;
 }
 
-.task-participant-label, .task-added-label {
+.task-author-label, .task-participant-label, .task-deadline-label {
     -fx-font-weight: 700;
     -fx-font-size: 12;
     -fx-text-fill: #666666;
 }
 
-.task-participant, .task-added {
+.task-author, .task-participant, .task-deadline {
     -fx-font-size: 12;
+}
+
+.task-description {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10;
+    -fx-font-weight: 700;
+    -fx-padding: 5;
+    -fx-background-color: -description;
+    -fx-background-radius: 10;
 }
 
 .prio-low {

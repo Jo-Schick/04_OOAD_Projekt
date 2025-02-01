@@ -14,5 +14,10 @@
     <TextField promptText="Name" fx:id="taskNameField"/>
     <TextArea promptText="Description" fx:id="taskDescriptionField"/>
     <DatePicker fx:id="taskDatePicker"/>
-    <Button text="Save" onAction="#saveTask"/>
+    <Label text="Mitarbeiter hinzufügen:"/>
+    <VBox fx:id="userListVBox" spacing="5"/>
+    <HBox spacing="10">
+        <Button text="Abbrechen" onAction="#closeOverlay"/>
+        <Button text="Speichern" onAction="#saveProject"/>
+    </HBox>
 </VBox>
