@@ -1,6 +1,10 @@
-package de.hsos.ooad.projektmanagement;
+package de.hsos.ooad.projektmanagement.viewController;
 
-import de.hsos.ooad.projektmanagement.tasks.*;
+import de.hsos.ooad.projektmanagement.manager.Manager;
+import de.hsos.ooad.projektmanagement.model.Priority;
+import de.hsos.ooad.projektmanagement.model.Project;
+import de.hsos.ooad.projektmanagement.model.Status;
+import de.hsos.ooad.projektmanagement.model.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;

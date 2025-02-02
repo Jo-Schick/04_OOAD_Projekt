@@ -1,14 +1,14 @@
-package de.hsos.ooad.projektmanagement;
+package de.hsos.ooad.projektmanagement.app;
 
-import de.hsos.ooad.projektmanagement.tasks.*;
+import de.hsos.ooad.projektmanagement.manager.Manager;
+import de.hsos.ooad.projektmanagement.model.Priority;
+import de.hsos.ooad.projektmanagement.model.Status;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public class Application extends javafx.application.Application {
 

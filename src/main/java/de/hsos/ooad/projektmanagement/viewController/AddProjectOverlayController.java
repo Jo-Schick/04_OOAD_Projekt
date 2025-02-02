@@ -1,6 +1,6 @@
-package de.hsos.ooad.projektmanagement;
+package de.hsos.ooad.projektmanagement.viewController;
 
-import de.hsos.ooad.projektmanagement.tasks.Manager;
+import de.hsos.ooad.projektmanagement.manager.Manager;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;

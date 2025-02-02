@@ -1,8 +1,8 @@
-package de.hsos.ooad.projektmanagement;
+package de.hsos.ooad.projektmanagement.viewController;
 
-import de.hsos.ooad.projektmanagement.tasks.Manager;
-import de.hsos.ooad.projektmanagement.tasks.Project;
-import de.hsos.ooad.projektmanagement.tasks.User;
+import de.hsos.ooad.projektmanagement.manager.Manager;
+import de.hsos.ooad.projektmanagement.model.Project;
+import de.hsos.ooad.projektmanagement.model.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Cursor;

@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="de.hsos.ooad.projektmanagement.AddProjectOverlayController" fx:id="overlay" styleClass="overlay">
+      fx:controller="de.hsos.ooad.projektmanagement.viewController.AddProjectOverlayController" fx:id="overlay" styleClass="overlay">
 
     <GridPane hgap="10.0" styleClass="project-infos" vgap="5.0">
         <columnConstraints>

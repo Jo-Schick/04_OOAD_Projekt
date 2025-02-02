@@ -9,7 +9,7 @@
 <?import javafx.scene.image.Image?>
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
-           fx:controller="de.hsos.ooad.projektmanagement.ContentViewController">
+           fx:controller="de.hsos.ooad.projektmanagement.viewController.ContentViewController">
     <VBox styleClass="content" >
         <HBox styleClass="project-infos">
             <GridPane hgap="20.0" vgap="10.0">

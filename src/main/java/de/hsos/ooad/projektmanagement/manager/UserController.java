@@ -2,7 +2,9 @@
  * Verantwortlich: Lia Siegbert
  */
 
-package de.hsos.ooad.projektmanagement.tasks;
+package de.hsos.ooad.projektmanagement.manager;
+
+import de.hsos.ooad.projektmanagement.model.User;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -2,7 +2,11 @@
  * Verantwortlich: Lia Siegbert
  */
 
-package de.hsos.ooad.projektmanagement.tasks;
+package de.hsos.ooad.projektmanagement.manager;
+
+import de.hsos.ooad.projektmanagement.model.Priority;
+import de.hsos.ooad.projektmanagement.model.Status;
+import de.hsos.ooad.projektmanagement.model.Task;
 
 import java.time.LocalDate;
 import java.util.*;

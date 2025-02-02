@@ -2,7 +2,7 @@
  * Verantwortlich: Lia Siegbert
  */
 
-package de.hsos.ooad.projektmanagement.tasks;
+package de.hsos.ooad.projektmanagement.model;
 
 public class User {
     private int id;

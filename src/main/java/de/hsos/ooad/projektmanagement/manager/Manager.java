@@ -3,7 +3,9 @@
  * Mitwirkend: Jonas Schick
  */
 
-package de.hsos.ooad.projektmanagement.tasks;
+package de.hsos.ooad.projektmanagement.manager;
+
+import de.hsos.ooad.projektmanagement.model.*;
 
 import java.time.LocalDate;
 import java.util.*;

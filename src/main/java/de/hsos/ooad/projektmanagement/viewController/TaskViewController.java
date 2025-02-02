@@ -1,11 +1,10 @@
-package de.hsos.ooad.projektmanagement;
+package de.hsos.ooad.projektmanagement.viewController;
 
-import de.hsos.ooad.projektmanagement.tasks.Manager;
-import de.hsos.ooad.projektmanagement.tasks.Priority;
-import de.hsos.ooad.projektmanagement.tasks.Task;
+import de.hsos.ooad.projektmanagement.manager.Manager;
+import de.hsos.ooad.projektmanagement.model.Priority;
+import de.hsos.ooad.projektmanagement.model.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ContextMenu;
@@ -17,12 +16,10 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.ResourceBundle;
 
 public class TaskViewController {
     private Task task;
