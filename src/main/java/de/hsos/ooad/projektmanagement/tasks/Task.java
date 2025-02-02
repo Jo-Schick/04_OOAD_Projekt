@@ -1,7 +1,10 @@
+/**
+ * Verantwortlich: Lia Siegbert
+ */
+
 package de.hsos.ooad.projektmanagement.tasks;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 

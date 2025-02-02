@@ -1,9 +1,11 @@
+/**
+ * Verantwortlich: Lia Siegbert
+ * Mitwirkend: Jonas Schick
+ */
+
 package de.hsos.ooad.projektmanagement.tasks;
 
-import javafx.scene.paint.Color;
-
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 

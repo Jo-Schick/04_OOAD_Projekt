@@ -1,7 +1,8 @@
-package de.hsos.ooad.projektmanagement.tasks;
+/**
+ * Verantwortlich: Lia Siegbert
+ */
 
-import java.util.HashMap;
-import java.util.Map;
+package de.hsos.ooad.projektmanagement.tasks;
 
 public class User {
     private int id;

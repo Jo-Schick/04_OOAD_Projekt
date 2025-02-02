@@ -1,3 +1,7 @@
+/**
+ * Verantwortlich: Lia Siegbert
+ */
+
 package de.hsos.ooad.projektmanagement.tasks;
 
 public enum Status {
