@@ -1,3 +1,11 @@
+/**
+ * Der AppViewController ist für die Steuerung der Hauptansicht der Anwendung verantwortlich.
+ * Er verwaltet die Projektliste, Benutzerwechsel, das Laden von Projekten und die Interaktion mit Overlays.
+ *
+ * Verantwortlich: Jonas Schick
+ * Mitwirkend: Leon Vetterick
+ */
+
 package de.hsos.ooad.projektmanagement.viewController;
 
 import de.hsos.ooad.projektmanagement.manager.Manager;
@@ -27,24 +35,23 @@ public class AppViewController {
     private final Manager manager = Manager.getInstance();
     private ContentViewController contentController;
     private Label activeLabel;
-
-    @FXML
-    private Label projectName;
-
     private Project activeProject;
 
     @FXML
+    private Label projectName;
+    @FXML
     private AnchorPane contentPane;
-
     @FXML
     private VBox projectList;
-
     @FXML
     private MenuButton userMenu;
-
     @FXML
     private Button btnEdit;
 
+    /**
+     * Wird beim Initialisieren der Ansicht aufgerufen.
+     * Lädt das Content-View, die Benutzer und die Projekte für den aktuellen Benutzer.
+     */
     @FXML
     public void initialize() {
         loadContentView();
@@ -52,6 +59,10 @@ public class AppViewController {
         loadProjectsForCurrentUser();
     }
 
+    /**
+     * Lädt alle verfügbaren Benutzer in das Benutzer-Menü.
+     * Setzt automatisch den ersten Benutzer als aktuellen Benutzer.
+     */
     private void loadUsers() {
         Map<Integer, String> users = manager.getAllUsers();
 
@@ -71,13 +82,20 @@ public class AppViewController {
         }
     }
 
+    /**
+     * Wechselt den aktuellen Benutzer und lädt die zugehörigen Projekte neu.
+     *
+     * @param user Der Benutzer, der gesetzt werden soll.
+     */
     private void switchUser(User user) {
         manager.setCurrentUser(user);
         userMenu.setText(user.getName());
         loadProjectsForCurrentUser();
     }
 
-
+    /**
+     * Lädt alle Projekte des aktuellen Benutzers und zeigt sie in der UI an.
+     */
     private void loadProjectsForCurrentUser() {
         projectList.getChildren().clear();
 
@@ -100,10 +118,22 @@ public class AppViewController {
         }
     }
 
+    /**
+     * Wird aufgerufen, wenn ein Projekt aus der Liste ausgewählt wird.
+     *
+     * @param clickedLabel Die angeklickte Projekt-Label.
+     * @param project      Das ausgewählte Projekt.
+     */
     private void onProjectClick(Label clickedLabel, Project project) {
         setActiveProject(clickedLabel, project);
     }
 
+    /**
+     * Setzt das aktive Projekt und lädt dessen Inhalte.
+     *
+     * @param clickedLabel Die angeklickte Projekt-Label.
+     * @param project      Das aktive Projekt.
+     */
     private void setActiveProject(Label clickedLabel, Project project) {
         if (activeLabel != null) {
             activeLabel.getStyleClass().remove("active-project");
@@ -118,14 +148,13 @@ public class AppViewController {
             loadProjectContent(activeProject.getId());
         }
 
-
-        if(manager.getCurrentUser() != activeProject.getAuthor()) {
-            btnEdit.setVisible(false);
-        } else {
-            btnEdit.setVisible(true);
-        }
+        // Verstecke den Bearbeiten-Button, wenn der aktuelle Benutzer nicht der Autor ist
+        btnEdit.setVisible(manager.getCurrentUser().equals(activeProject.getAuthor()));
     }
 
+    /**
+     * Lädt die Inhaltsansicht der Anwendung.
+     */
     private void loadContentView() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/content_view.fxml"));
@@ -140,12 +169,20 @@ public class AppViewController {
         }
     }
 
+    /**
+     * Lädt den Inhalt eines bestimmten Projekts in die Ansicht.
+     *
+     * @param projectId Die ID des zu ladenden Projekts.
+     */
     private void loadProjectContent(int projectId) {
         if (contentController != null) {
             contentController.setActiveProject(projectId);
         }
     }
 
+    /**
+     * Öffnet das Overlay zum Hinzufügen eines neuen Projekts.
+     */
     @FXML
     public void showAddOverlay() {
         try {
@@ -156,11 +193,10 @@ public class AppViewController {
 
             Stage overlayStage = new Stage();
             overlayController.setStage(overlayStage);
-
             overlayController.setOnSaveCallback(this::createProject);
 
             overlayStage.initModality(Modality.APPLICATION_MODAL);
-            overlayStage.setTitle("Add Task");
+            overlayStage.setTitle("Projekt hinzufügen");
 
             Scene scene = new Scene(root);
             overlayStage.setScene(scene);
@@ -171,6 +207,9 @@ public class AppViewController {
         }
     }
 
+    /**
+     * Öffnet das Overlay zum Bearbeiten des aktuellen Projekts.
+     */
     public void showEditOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_project_overlay.fxml"));
@@ -180,13 +219,12 @@ public class AppViewController {
 
             Stage overlayStage = new Stage();
             overlayController.setStage(overlayStage);
-
             overlayController.setOnSaveCallback(this::editProject);
 
             overlayController.setProjectData(activeProject.getName(), activeProject.getDescription(), activeProject.getDeadline(), activeProject.getAssignedUsers());
 
             overlayStage.initModality(Modality.APPLICATION_MODAL);
-            overlayStage.setTitle("Add Task");
+            overlayStage.setTitle("Projekt bearbeiten");
 
             Scene scene = new Scene(root);
             overlayStage.setScene(scene);
@@ -197,6 +235,9 @@ public class AppViewController {
         }
     }
 
+    /**
+     * Aktualisiert das aktuelle Projekt mit den neuen Daten.
+     */
     public void editProject(String projectName, String projectDescription, LocalDate projectDeadline, List<Integer> userIds) {
         if (projectName == null || projectName.isEmpty() ||
                 projectDescription == null || projectDescription.isEmpty() ||
@@ -219,16 +260,18 @@ public class AppViewController {
         loadProjectsForCurrentUser();
     }
 
+    /**
+     * Erstellt ein neues Projekt mit den angegebenen Daten.
+     */
     public void createProject(String projectName, String projectDescription, LocalDate projectDeadline, List<Integer> userIds) {
-        if (projectName == null || projectName.isEmpty() ||
-                projectDescription == null || projectDescription.isEmpty() ||
-                projectDeadline == null) {
+        if (projectName == null || projectName.isEmpty() || projectDescription == null || projectDescription.isEmpty() || projectDeadline == null) {
             System.out.println("Bitte alle Felder ausfüllen!");
             return;
         }
 
         LocalDate createDate = LocalDate.now();
         int projectId = manager.addProject(projectName, projectDescription, projectDeadline, createDate, manager.getCurrentUser());
+
         for (Integer userId : userIds) {
             manager.assignProject(projectId, userId);
         }

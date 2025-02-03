@@ -1,17 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.RowConstraints?>
-<VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="de.hsos.ooad.projektmanagement.viewController.AddProjectOverlayController" fx:id="overlay" styleClass="overlay">
 
-    <GridPane hgap="10.0" styleClass="project-infos" vgap="5.0">
+<!--
+     FXML-Layout für das Overlay zum Erstellen oder Bearbeiten eines Projekts.
+     Dieses Overlay enthält Felder für den Projektnamen, die Deadline, eine Beschreibung
+     sowie eine Liste der zugewiesenen Mitarbeiter.
+
+     Verantwortlich: Jonas Schick
+     Mitwirkend: Leon Vetterick
+-->
+<VBox stylesheets="@../styles/style.css"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="de.hsos.ooad.projektmanagement.viewController.AddProjectOverlayController"
+      fx:id="overlay"
+      styleClass="overlay">
+
+    <!-- GridPane zur strukturierten Anordnung der Projektdetails -->
+    <GridPane hgap="10.0" vgap="5.0" styleClass="project-infos">
         <columnConstraints>
             <ColumnConstraints/>
             <ColumnConstraints/>
@@ -20,18 +32,25 @@
             <RowConstraints/>
             <RowConstraints/>
         </rowConstraints>
+
+        <!-- Eingabefeld für den Projektnamen -->
         <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <TextField fx:id="projectNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-        <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <DatePicker fx:id="projectDeadlinePicker" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
+        <!-- Auswahlfeld für die Projektdeadline -->
+        <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <DatePicker fx:id="projectDeadlinePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
     </GridPane>
-    <Label text="Beschreibung" />
+
+    <!-- Textbereich für die Projektbeschreibung -->
+    <Label text="Beschreibung"/>
     <TextArea fx:id="projectDescriptionField"/>
 
+    <!-- Abschnitt zur Auswahl von Mitarbeitern -->
     <Label text="Mitarbeiter hinzufügen"/>
     <VBox fx:id="userListVBox" spacing="5"/>
+
+    <!-- Button-Leiste mit Abbrechen- und Speichern-Funktion -->
     <HBox spacing="10">
         <Button text="Abbrechen" onAction="#closeOverlay"/>
         <Button text="Speichern" onAction="#saveProject"/>

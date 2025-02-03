@@ -2,22 +2,29 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.AnchorPane?>
-
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.control.Button?>
-
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
-<StackPane stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/23.0.1"
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    FXML-Layout für die Hauptansicht der Projektmanagement-App.
+    Diese Ansicht besteht aus einer Seitenleiste mit der Projektliste,
+    einer Kopfzeile mit Benutzersteuerung sowie einem dynamischen
+    Hauptbereich für den Projektinhalt.
+
+    Verantwortlich: Jonas Schick
+    Mitwirkend: Leon Vetterick
+-->
+<StackPane stylesheets="@../styles/style.css"
+           xmlns="http://javafx.com/javafx/23.0.1"
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="de.hsos.ooad.projektmanagement.viewController.AppViewController">
+
+    <!-- Hauptcontainer mit Sidebar und Content-Bereich -->
     <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity">
+
+        <!-- Seitenleiste mit der Projektliste -->
         <VBox styleClass="sidebar" prefWidth="250">
             <opaqueInsets>
                 <Insets/>
@@ -25,6 +32,8 @@
             <HBox.margin>
                 <Insets/>
             </HBox.margin>
+
+            <!-- Überschrift "Projekte" mit Hinzufügen-Button -->
             <HBox>
                 <Label id="sidebar-headline" text="Projekte"/>
                 <Region HBox.hgrow="ALWAYS"/>
@@ -41,10 +50,15 @@
                     </cursor>
                 </Button>
             </HBox>
-            <VBox styleClass="project-list" fx:id="projectList">
-            </VBox>
+
+            <!-- Container für die dynamische Liste der Projekte -->
+            <VBox styleClass="project-list" fx:id="projectList"/>
         </VBox>
+
+        <!-- Hauptinhalt mit Header und dynamischer Projektanzeige -->
         <VBox HBox.hgrow="ALWAYS">
+
+            <!-- Header-Bereich mit Projektname, Bearbeiten-Button und Benutzermenü -->
             <HBox styleClass="header" alignment="CENTER_RIGHT">
                 <HBox alignment="CENTER_LEFT" spacing="50">
                     <Label styleClass="project-name" fx:id="projectName"/>
@@ -61,14 +75,17 @@
                         </cursor>
                     </Button>
                 </HBox>
-                <Region HBox.hgrow="ALWAYS" />
+                <Region HBox.hgrow="ALWAYS"/>
                 <MenuButton fx:id="userMenu" mnemonicParsing="false" text="User">
                     <cursor>
                         <Cursor fx:constant="HAND"/>
                     </cursor>
                 </MenuButton>
             </HBox>
+
+            <!-- Container für den dynamischen Hauptinhalt -->
             <AnchorPane fx:id="contentPane"/>
         </VBox>
+
     </HBox>
 </StackPane>

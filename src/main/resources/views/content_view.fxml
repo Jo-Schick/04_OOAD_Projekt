@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.Cursor?>
+<?import java.lang.String?>
+
+<!--
+    FXML-Layout für die Anzeige eines Projekts mit Aufgabenübersicht.
+    Enthält Projektinformationen, eine Aufgabenübersicht und drei
+    Spalten für die Aufgabenstatus: "To Do", "In Progress" und "Done".
+
+    Verantwortlich: Jonas Schick
+    Mitwirkend: Leon Vetterick
+-->
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="de.hsos.ooad.projektmanagement.viewController.ContentViewController">
-    <VBox styleClass="content" >
+
+    <VBox styleClass="content">
+
+        <!-- Projektinformationen -->
         <HBox styleClass="project-infos">
             <GridPane hgap="20.0" vgap="10.0">
                 <columnConstraints>
@@ -21,11 +32,14 @@
                     <RowConstraints/>
                     <RowConstraints/>
                     <RowConstraints/>
+                    <RowConstraints/>
                 </rowConstraints>
                 <styleClass>
                     <String fx:value="field"/>
                     <String fx:value="project-info"/>
                 </styleClass>
+
+                <!-- Datum, Deadline, Ersteller, Mitarbeiter -->
                 <Label styleClass="project-info-label" text="Hinzugefügt:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                 <Label fx:id="dateAdded" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
@@ -38,14 +52,18 @@
                 <Label styleClass="project-info-label" text="Mitarbeiter:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                 <Label fx:id="workers" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
             </GridPane>
+
+            <!-- Projektbeschreibung -->
             <VBox HBox.hgrow="ALWAYS">
                 <styleClass>
                     <String fx:value="field"/>
                     <String fx:value="project-description"/>
                 </styleClass>
                 <Label text="Beschreibung des Projekts:" styleClass="project-description-label"/>
-                <Label fx:id="projectDescription" />
+                <Label fx:id="projectDescription"/>
             </VBox>
+
+            <!-- Aufgabenübersicht -->
             <GridPane hgap="20.0" vgap="10.0">
                 <columnConstraints>
                     <ColumnConstraints/>
@@ -60,15 +78,20 @@
                     <String fx:value="field"/>
                     <String fx:value="task-summary"/>
                 </styleClass>
-                <Label styleClass="project-summary-label" text="All tasks:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+
+                <Label styleClass="project-summary-label" text="Alle Aufgaben:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                 <Label fx:id="taskCount" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
                 <Label styleClass="project-summary-label" text="In Progress:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                 <Label fx:id="inProgressCount" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                <Label styleClass="project-summary-label" text="Done:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label styleClass="project-summary-label" text="Erledigt:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                 <Label fx:id="doneCount" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
             </GridPane>
         </HBox>
+
+        <!-- Aufgabenlisten für verschiedene Status -->
         <HBox styleClass="task-lists">
+
+            <!-- "To Do" Spalte -->
             <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
                 <HBox>
                     <Label styleClass="to-do-label" text="To Do"/>
@@ -86,16 +109,22 @@
                         </cursor>
                     </Button>
                 </HBox>
-                <VBox id="to-do-list" styleClass="task-list" fx:id="taskToDoList" VBox.vgrow="ALWAYS" />
+                <VBox id="to-do-list" styleClass="task-list" fx:id="taskToDoList" VBox.vgrow="ALWAYS"/>
             </VBox>
+
+            <!-- "In Progress" Spalte -->
             <VBox id="in-progress-list" prefHeight="600.0" prefWidth="300.0" styleClass="field">
-                <Label styleClass="in-progress-label" text="In progress"/>
-                <VBox id="in-progress-list" styleClass="task-list" fx:id="taskInProgressList" VBox.vgrow="ALWAYS" />
+                <Label styleClass="in-progress-label" text="In Progress"/>
+                <VBox id="in-progress-list" styleClass="task-list" fx:id="taskInProgressList" VBox.vgrow="ALWAYS"/>
             </VBox>
+
+            <!-- "Done" Spalte -->
             <VBox prefHeight="600.0" prefWidth="300.0" styleClass="field">
                 <Label styleClass="done-label" text="Done"/>
                 <VBox id="done-list" styleClass="task-list" fx:id="taskDoneList" VBox.vgrow="ALWAYS"/>
             </VBox>
+
         </HBox>
+
     </VBox>
 </StackPane>

@@ -1,5 +1,13 @@
-/* Allgemeine Einstellungen */
+/* ======================================================================
+ *  Allgemeine Stileinstellungen
+ *  Verantwortlich: Jonas Schick
+ *  Mitwirkend: Leon Vetterick
+ *
+ *  Diese Datei definiert das allgemeine Styling für das Projektmanagement-
+ *  Tool, einschließlich der Farbgebung, Schriften und UI-Elemente.
+ * ====================================================================== */
 
+/* ----------------- Farbvariablen ----------------- */
 * {
     -sidebar: #F8F7FB;
     -field: #F6F6F6;
@@ -17,16 +25,17 @@
     -field-done: #E744437F;
 }
 
+/* ----------------- Allgemeine Stile ----------------- */
 .root {
     -fx-font-family: "Arial";
     -fx-font-size: 14px;
     -fx-background-color: #FFFFFF;
 }
 
-
-
-/*----- SIDEBAR -----*/
-
+/* ======================================================================
+ *  Sidebar
+ *  Enthält eine Liste aller Projekte und ermöglicht die Navigation.
+ * ====================================================================== */
 .sidebar {
     -fx-background-color: -sidebar;
     -fx-padding: 50;
@@ -42,6 +51,7 @@
     -fx-spacing: 10;
 }
 
+/* Hover- und aktive Zustände für Projekte */
 .project-list > * {
     -fx-padding: 5;
     -fx-background-radius: 5;
@@ -55,6 +65,10 @@
     -fx-font-weight: 700;
 }
 
+/* ======================================================================
+ *  Overlay
+ *  Wird für Pop-ups zum Hinzufügen oder Bearbeiten von Projekten genutzt.
+ * ====================================================================== */
 .overlay {
     -fx-background-color: white;
     -fx-background-radius: 10;
@@ -67,19 +81,18 @@
     -fx-layout-y: 50%;
 }
 
-
-
-/*----- HEADER -----*/
-
+/* ======================================================================
+ *  Header
+ *  Beinhaltet den Projektnamen, das User-Menü und den Edit-Button.
+ * ====================================================================== */
 .header {
     -fx-padding: 20;
     -fx-spacing: 20;
 }
 
-
-
-/*----- CONTENT -----*/
-
+/* ======================================================================
+ *  Hauptinhalt / Projektübersicht
+ * ====================================================================== */
 .content {
     -fx-padding: 30;
     -fx-spacing: 30;
@@ -90,6 +103,7 @@
     -fx-font-weight: 700;
 }
 
+/* Projekt-Infobox */
 .field {
     -fx-background-color: -field;
     -fx-background-radius: 15;
@@ -97,11 +111,7 @@
     -fx-spacing: 20;
 }
 
-.project-infos{
-    -fx-spacing: 20;
-}
-
-.project-info {
+.project-infos {
     -fx-spacing: 20;
 }
 
@@ -109,10 +119,10 @@
     -fx-font-weight: 700;
 }
 
-.to-do-label, .in-progress-label, .done-label {
-    -fx-font-weight: 700;
-}
-
+/* ======================================================================
+ *  Aufgabenlisten & Spalten
+ *  Enthält die drei Spalten: To Do, In Progress und Done.
+ * ====================================================================== */
 .task-lists {
     -fx-spacing: 20;
 }
@@ -121,6 +131,13 @@
     -fx-spacing: 10;
 }
 
+.to-do-label, .in-progress-label, .done-label {
+    -fx-font-weight: 700;
+}
+
+/* ======================================================================
+ *  Aufgaben (Tasks)
+ * ====================================================================== */
 .task {
     -fx-background-color: -task;
     -fx-background-radius: 15;
@@ -136,6 +153,7 @@
     -fx-font-weight: 700;
 }
 
+/* Aufgaben-Infos (Autor, Teilnehmer, Deadline) */
 .task-infos {
     -fx-spacing: 5;
 }
@@ -150,6 +168,7 @@
     -fx-font-size: 12;
 }
 
+/* Tooltip-Beschreibung für eine Aufgabe */
 .task-description {
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 10;
@@ -159,6 +178,10 @@
     -fx-background-radius: 10;
 }
 
+/* ======================================================================
+ *  Prioritätsstile
+ *  Farbgebung und Styling für die Priorität einer Aufgabe.
+ * ====================================================================== */
 .prio-low {
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 10;
@@ -186,14 +209,10 @@
     -fx-background-radius: 10;
 }
 
-.btn-add {
-    -fx-text-fill: #FFFFFF;
-    -fx-background-color: -field;
-    -fx-padding: 0;
-    -fx-background-radius: 5;
-}
-
-.btn-edit {
+/* ======================================================================
+ *  Buttons
+ * ====================================================================== */
+.btn-add, .btn-edit {
     -fx-text-fill: #FFFFFF;
     -fx-background-color: -field;
     -fx-padding: 0;

@@ -4,27 +4,46 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!--
+    FXML-Layout für die Darstellung einer einzelnen Aufgabe innerhalb einer Projektansicht.
+    Enthält den Titel, die Priorität, eine Kurzbeschreibung sowie detaillierte Informationen
+    über den Ersteller, Mitarbeiter und die Deadline der Aufgabe.
 
+    Verantwortlich: Jonas Schick
+    Mitwirkend: Leon Vetterick
+-->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="de.hsos.ooad.projektmanagement.viewController.TaskViewController" styleClass="task" fx:id="taskView">
+      fx:controller="de.hsos.ooad.projektmanagement.viewController.TaskViewController"
+      styleClass="task"
+      fx:id="taskView">
+
+    <!-- Standard-Cursor für Drag & Drop -->
     <cursor>
         <Cursor fx:constant="OPEN_HAND"/>
     </cursor>
+
+    <!-- Kopfbereich der Aufgabe mit Titel, Priorität und Beschreibung -->
     <HBox styleClass="task-header">
-        <Label fx:id="taskTitle" styleClass="task-title" text="Mach fertig"/>
+        <Label fx:id="taskTitle" styleClass="task-title" text="Aufgabentitel"/>
         <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Priorität der Aufgabe -->
         <Label fx:id="taskPrio">
             <cursor>
                 <Cursor fx:constant="HAND"/>
             </cursor>
         </Label>
+
+        <!-- Kurzbeschreibung der Aufgabe (Tooltip wird genutzt) -->
         <Label fx:id="taskDescription" styleClass="task-description" text="i">
             <cursor>
                 <Cursor fx:constant="DISAPPEAR"/>
             </cursor>
         </Label>
     </HBox>
+
+    <!-- Detaillierte Informationen zur Aufgabe -->
     <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
         <columnConstraints>
             <ColumnConstraints/>
@@ -33,13 +52,18 @@
         <rowConstraints>
             <RowConstraints/>
             <RowConstraints/>
+            <RowConstraints/>
         </rowConstraints>
+
+        <!-- Ersteller der Aufgabe -->
         <Label styleClass="task-author-label" text="Ersteller:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <Label fx:id="taskAuthor" styleClass="task-author" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
+        <!-- Zugewiesene Mitarbeiter -->
         <Label styleClass="task-participant-label" text="Mitarbeiter:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
         <Label fx:id="taskParticipant" styleClass="task-participant" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
+        <!-- Deadline der Aufgabe -->
         <Label styleClass="task-deadline-label" text="Deadline:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
         <Label fx:id="taskDeadline" styleClass="task-deadline" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     </GridPane>

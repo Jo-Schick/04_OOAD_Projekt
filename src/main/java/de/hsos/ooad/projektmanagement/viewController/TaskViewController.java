@@ -1,3 +1,11 @@
+/**
+ * Der TaskViewController verwaltet die Anzeige und Bearbeitung von Aufgaben innerhalb eines Projekts.
+ * Er ermöglicht das Anzeigen von Details, das Bearbeiten von Aufgaben sowie das Setzen von Prioritäten und Teilnehmern.
+ *
+ * Verantwortlich: Leon Vetterick
+ * Mitwirkend: Jonas Schick
+ */
+
 package de.hsos.ooad.projektmanagement.viewController;
 
 import de.hsos.ooad.projektmanagement.manager.Manager;
@@ -34,6 +42,7 @@ public class TaskViewController {
 
     @FXML
     private Label taskPrio;
+
     @FXML
     private Label taskAuthor;
 
@@ -48,19 +57,27 @@ public class TaskViewController {
 
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
+    /**
+     * Initialisiert die UI und lädt die aktuellen Task-Daten.
+     */
     public void initialize() {
         updateTaskView();
     }
 
+    /**
+     * Lädt die Teilnehmer der Aufgabe und setzt sie im UI.
+     */
     private void setTaskParticipants() {
         List<String> participantsNames = new ArrayList<>();
         for (Integer i : task.getAssignedUsers()) {
             participantsNames.add(manager.getUser(i).getName());
         }
-
         taskParticipant.setText(String.join(", ", participantsNames));
     }
 
+    /**
+     * Setzt die Priorität der Aufgabe im UI basierend auf ihrem Status.
+     */
     private void setTaskPrio() {
         switch (task.getPriority()) {
             case Low:
@@ -81,11 +98,19 @@ public class TaskViewController {
         }
     }
 
+    /**
+     * Setzt eine Aufgabe zur Anzeige.
+     *
+     * @param taskId Die ID der zu ladenden Aufgabe.
+     */
     public void setTask(int taskId) {
         this.task = manager.getTask(taskId);
         updateTaskView();
     }
 
+    /**
+     * Aktualisiert die Anzeige der Aufgabe mit ihren aktuellen Werten.
+     */
     public void updateTaskView() {
         if (task != null) {
             taskTitle.setText(task.getTitle());
@@ -99,6 +124,9 @@ public class TaskViewController {
         }
     }
 
+    /**
+     * Fügt einen Doppelklick-Listener hinzu, um die Aufgabe direkt zu bearbeiten.
+     */
     public void setDoubleClickListener() {
         taskView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2) {
@@ -107,9 +135,12 @@ public class TaskViewController {
         });
     }
 
+    /**
+     * Erstellt ein Kontextmenü für die Aufgabe, das eine Bearbeitungsoption bietet.
+     */
     private void setContextMenu() {
         ContextMenu contextMenu = new ContextMenu();
-        MenuItem edit_menuItem = new MenuItem("Edit");
+        MenuItem edit_menuItem = new MenuItem("Aufgabe bearbeiten");
         edit_menuItem.setOnAction(e -> showEditOverlay());
         contextMenu.getItems().add(edit_menuItem);
 
@@ -117,6 +148,9 @@ public class TaskViewController {
                 contextMenu.show(taskView.getScene().getWindow(), e.getScreenX(), e.getScreenY()));
     }
 
+    /**
+     * Erstellt ein Tooltip für die Aufgabenbeschreibung, falls vorhanden.
+     */
     private void setTaskTooltip() {
         if (task.getDescription() == null || task.getDescription().isEmpty()) {
             return;
@@ -130,6 +164,9 @@ public class TaskViewController {
         Tooltip.install(taskDescription, tooltip);
     }
 
+    /**
+     * Öffnet ein Overlay zur Bearbeitung der aktuellen Aufgabe.
+     */
     public void showEditOverlay() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/add_task_overlay.fxml"));
@@ -145,7 +182,7 @@ public class TaskViewController {
             overlayController.setTaskData(task.getTitle(), task.getDescription(), task.getDeadline(), task.getAssignedUsers(), task.getPriority());
 
             overlayStage.initModality(Modality.APPLICATION_MODAL);
-            overlayStage.setTitle("Edit Task");
+            overlayStage.setTitle("Aufgabe bearbeiten");
 
             Scene scene = new Scene(root);
             overlayStage.setScene(scene);
@@ -156,6 +193,15 @@ public class TaskViewController {
         }
     }
 
+    /**
+     * Bearbeitet eine Aufgabe mit den neuen Daten aus dem Overlay.
+     *
+     * @param taskName        Neuer Name der Aufgabe.
+     * @param taskDescription Neue Beschreibung der Aufgabe.
+     * @param taskDate        Neues Fälligkeitsdatum.
+     * @param priority        Neue Priorität.
+     * @param userIds         Neue Liste der Benutzer, die der Aufgabe zugewiesen sind.
+     */
     public void editTask(String taskName, String taskDescription, LocalDate taskDate, Priority priority, List<Integer> userIds) {
         if (taskName == null || taskName.isEmpty() ||
                 taskDescription == null || taskDescription.isEmpty() ||
@@ -169,12 +215,15 @@ public class TaskViewController {
         task.setDeadline(taskDate);
         task.setPriority(priority);
 
+        // Entfernt Benutzer, die nicht mehr zugewiesen sind
         List<Integer> currentUsers = new ArrayList<>(task.getAssignedUsers());
         for (Integer userId : currentUsers) {
             if (!userIds.contains(userId)) {
                 manager.unassignTask(task.getId(), userId);
             }
         }
+
+        // Fügt neue Benutzer zur Aufgabe hinzu
         for (Integer userId : userIds) {
             if (!currentUsers.contains(userId)) {
                 manager.assignTask(task.getId(), userId);

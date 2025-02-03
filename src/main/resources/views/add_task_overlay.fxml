@@ -3,11 +3,23 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="de.hsos.ooad.projektmanagement.viewController.AddTaskOverlayController" fx:id="overlay" styleClass="overlay">
+<!--
+     FXML-Layout für das Overlay zum Erstellen oder Bearbeiten einer Aufgabe (Task).
+     Dieses Overlay enthält Felder für den Task-Namen, Priorität, Deadline,
+     eine Beschreibung sowie eine Liste der zugewiesenen Mitarbeiter.
 
-    <GridPane hgap="10.0" styleClass="task-infos" vgap="5.0">
+     Verantwortlich: Jonas Schick
+     Mitwirkend: Leon Vetterick
+-->
+<VBox stylesheets="@../styles/style.css"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="de.hsos.ooad.projektmanagement.viewController.AddTaskOverlayController"
+      fx:id="overlay"
+      styleClass="overlay">
+
+    <!-- GridPane zur strukturierten Anordnung der Task-Informationen -->
+    <GridPane hgap="10.0" vgap="5.0" styleClass="task-infos">
         <columnConstraints>
             <ColumnConstraints/>
             <ColumnConstraints/>
@@ -15,23 +27,31 @@
         <rowConstraints>
             <RowConstraints/>
             <RowConstraints/>
+            <RowConstraints/>
         </rowConstraints>
+
+        <!-- Eingabefeld für den Task-Namen -->
         <Label text="Name" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <TextField fx:id="taskNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-        <Label text="Priorität" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <!-- Auswahlfeld für die Task-Priorität -->
+        <Label text="Priorität" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
         <VBox fx:id="priorityVBox" GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="5"/>
 
-        <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-        <DatePicker fx:id="taskDeadlinePicker" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-
+        <!-- Auswahlfeld für die Task-Deadline -->
+        <Label text="Deadline" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="taskDeadlinePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
     </GridPane>
 
-    <Label text="Beschreibung" />
+    <!-- Textbereich für die Task-Beschreibung -->
+    <Label text="Beschreibung"/>
     <TextArea fx:id="taskDescriptionField"/>
 
+    <!-- Abschnitt zur Auswahl von Mitarbeitern -->
     <Label text="Mitarbeiter hinzufügen"/>
     <VBox fx:id="userListVBox" spacing="5"/>
+
+    <!-- Button-Leiste mit Abbrechen- und Speichern-Funktion -->
     <HBox spacing="10">
         <Button text="Abbrechen" onAction="#closeOverlay"/>
         <Button text="Speichern" onAction="#saveProject"/>
