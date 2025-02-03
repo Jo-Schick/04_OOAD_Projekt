@@ -3,7 +3,7 @@
  * Er ermöglicht das Anzeigen von Details, das Bearbeiten von Aufgaben sowie das Setzen von Prioritäten und Teilnehmern.
  *
  * Verantwortlich: Leon Vetterick
- * Mitwirkend: Jonas Schick
+ * Mitwirkend: Jonas Schick, Marvin Runge
  */
 
 package de.hsos.ooad.projektmanagement.viewController;

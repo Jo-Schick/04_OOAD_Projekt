@@ -10,7 +10,7 @@
     über den Ersteller, Mitarbeiter und die Deadline der Aufgabe.
 
     Verantwortlich: Jonas Schick
-    Mitwirkend: Leon Vetterick
+    Mitwirkend: Leon Vetterick, Marvin Runge
 -->
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"

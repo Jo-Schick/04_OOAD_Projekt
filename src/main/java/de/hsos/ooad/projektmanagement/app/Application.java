@@ -1,6 +1,10 @@
 package de.hsos.ooad.projektmanagement.app;
-
 import de.hsos.ooad.projektmanagement.manager.Manager;
+/**
+ * Verantwortlich: Jonas Schick
+ * Mitwirkend: Marvin Runge
+ */
+
 import de.hsos.ooad.projektmanagement.model.Priority;
 import de.hsos.ooad.projektmanagement.model.Status;
 import javafx.fxml.FXMLLoader;

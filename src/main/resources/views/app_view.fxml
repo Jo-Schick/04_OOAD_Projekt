@@ -14,7 +14,7 @@
     Hauptbereich für den Projektinhalt.
 
     Verantwortlich: Jonas Schick
-    Mitwirkend: Leon Vetterick
+    Mitwirkend: Leon Vetterick, Marvin Runge
 -->
 <StackPane stylesheets="@../styles/style.css"
            xmlns="http://javafx.com/javafx/23.0.1"

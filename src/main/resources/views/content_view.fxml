@@ -13,7 +13,7 @@
     Spalten für die Aufgabenstatus: "To Do", "In Progress" und "Done".
 
     Verantwortlich: Jonas Schick
-    Mitwirkend: Leon Vetterick
+    Mitwirkend: Leon Vetterick, Marvin Runge
 -->
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"

@@ -2,7 +2,7 @@
  * Der AddProjectOverlayController verwaltet das Overlay-Fenster zur Erstellung oder Bearbeitung eines Projekts.
  *
  * Verantwortlich: Jonas Schick
- * Mitwirkend: Leon Vetterick
+ * Mitwirkend: Leon Vetterick, Marvin Runge
  */
 package de.hsos.ooad.projektmanagement.viewController;
 

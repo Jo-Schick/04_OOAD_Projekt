@@ -13,7 +13,7 @@
      sowie eine Liste der zugewiesenen Mitarbeiter.
 
      Verantwortlich: Jonas Schick
-     Mitwirkend: Leon Vetterick
+     Mitwirkend: Leon Vetterick, Marvin Runge
 -->
 <VBox stylesheets="@../styles/style.css"
       xmlns="http://javafx.com/javafx"
